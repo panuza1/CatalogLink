@@ -26,6 +26,8 @@ def locked(name, data):
 def verify():
     check()
     for name, digest in [
+        ("candidates.json", "634065d1adebfa09cd0d299590a02e0fd1c5f9c3c140bf3eec5588ab7b503dde"),
+        ("scores.json", "1e997baae05dea0f88d4710c6cdf95791efd2fd71b435a5aa7ba37f7c0f5eada"),
         ("folds.json", "f38278a60874f1c13c2396a9e4b8ea77045a7841d5c18d0630c12759927192c6"),
         ("slices.json", "d5d2b466c1d77d41f4bcb194b709b377e0be0b0d1b47708ac4cc9d729a2d705d"),
     ]:
@@ -112,13 +114,16 @@ def run(stage, train_models):
     start = process_time()
     wall = perf_counter()
     verify()
+    ledger = "sweep-usage.json"
+    history = load(ledger) if (ROOT / ledger).exists() else []
+    previous = sum(item["cpu"] for item in history)
     with threadpool_limits(limits=1), PeakRSS() as memory:
         folds = []
         for i in range(6):
             require(
                 size() < 5 * 1024**3
                 and memory.peak < 12 * 1024**3
-                and process_time() - start < 14400,
+                and previous + process_time() - start < 14400,
                 "budget",
             )
             result = evaluate(i, train_models)
@@ -140,7 +145,13 @@ def run(stage, train_models):
         cpu=process_time() - start, wall=perf_counter() - wall, peak=memory.peak, cache=size()
     )
     print(usage)
-    save(stage + "-usage.json", usage)
+    save(ledger, [*history, dict(stage=stage, **usage)])
+    require(
+        previous + usage["cpu"] <= 14400
+        and usage["peak"] <= 12 * 1024**3
+        and usage["cache"] <= 5 * 1024**3,
+        "budget",
+    )
 
 
 if __name__ == "__main__":

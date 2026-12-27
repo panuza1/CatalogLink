@@ -57,6 +57,11 @@ def operating_points(y, s):
     }
 
 
+def pair_pass(gain, ap_delta, hard_fp_saved, lower):
+    # Exactly 1,000 hard negatives. Compare counts before display rounding.
+    return gain >= 0.03 and ap_delta >= 0 and hard_fp_saved >= 50 and lower > 0
+
+
 def pairs_report(results, cohorts):
     _, _, pairs, idx = partition(5)
     y = np.asarray([p.label for p in pairs], bool)
@@ -77,6 +82,9 @@ def pairs_report(results, cohorts):
     rows, quant, slices, changes = [], [], [], []
     boots = {}
     preds = {}
+    best = {}
+    matched = {}
+    screens = []
     for k, v in results.items():
         s = np.asarray(v)
         quant.append([k, *[fmt(np.quantile(s[g], [0.1, 0.5, 0.9])) for g in [y, hard, easy]]])
@@ -101,8 +109,18 @@ def pairs_report(results, cohorts):
                     mix,
                 ]
             )
+            if point == "R85":
+                matched[k] = int(sum(pred & hard))
+                gain = best[k]["f1"] - best["E03"]["f1"]
+                ap = m["average_precision"] - best["E03"]["average_precision"]
+                saved = matched["E03"] - matched[k]
+                low = np.quantile(boots[k] - boots["E03"], 0.025)
+                screens.append(
+                    [k, fmt([gain, ap]), saved, "pass" if pair_pass(gain, ap, saved, low) else "-"]
+                )
             if point != "best":
                 continue
+            best[k] = m
             boots[k] = boot_f1(w, y, pred)
             preds[k] = pred
             for tag in ["model", "quantity", "unknown"]:
@@ -114,6 +132,7 @@ def pairs_report(results, cohorts):
                 [
                     k,
                     interval(boots[k] - boots["E03"]),
+                    interval(boots[k] - boots["Q"]) if k == "C" else "-",
                     *[f"{sum(fixed & g)}/{sum(broken & g)}" for g in [y, hard, easy]],
                     int(sum(pred & hard & (features[:, BASE + 1] > 0) & (features[:, Q] > 0))),
                 ]
@@ -133,8 +152,12 @@ def pairs_report(results, cohorts):
         ],
         rows,
     )
+    table(["Head", "F1/AP gains", "Hard FP saved R85", "Pair vs E03"], screens)
     table(["Head", "Positive", "Hard", "Easy"], quant)
-    table(["Head", "F1 gain CI", "Positive +/-", "Hard +/-", "Easy +/-", "Mixed FP"], changes)
+    table(
+        ["Head", "F1 gain CI", "vs Q CI", "Positive +/-", "Hard +/-", "Easy +/-", "Mixed FP"],
+        changes,
+    )
     table(["Head", "Slice", "Recall", "FPR"], slices)
 
 
@@ -153,7 +176,10 @@ def replay_report(stages, cohorts):
             scores.update(stage["replay"][pct])
         top = {}
         absent = {}
-        for k, v in scores.items():
+        for k in sorted(
+            scores, key=lambda name: ["E03", "A", "M", "Q", "MQ", "C", "D"].index(name)
+        ):
+            v = scores[k]
             require(len(v) == len(original), "candidate count")
             ranks = positions(groups, v)
             all_rows = ranks >= 0
@@ -185,7 +211,15 @@ def replay_report(stages, cohorts):
                             b = v[start + skus.index(rivals[q])]
                             wins.append(float(a > b) + 0.5 * (a == b))
                     slices.append(
-                        [k, tag, len(wins), wins.count(1), wins.count(0.5), fmt([np.mean(wins)])]
+                        [
+                            k,
+                            tag,
+                            len(wins),
+                            wins.count(1),
+                            wins.count(0.5),
+                            fmt([np.mean(wins)]),
+                            rate(np.array(wins) == 1, np.ones(len(wins), bool)),
+                        ]
                     )
             rr = np.divide(1.0, ranks, out=np.zeros(len(ranks)), where=ranks > 0)
             rows.append(
@@ -198,6 +232,7 @@ def replay_report(stages, cohorts):
                     fmt([rr.mean()]),
                     gain("E03"),
                     gain("MQ") if k in ("C", "D") else "-",
+                    gain("Q") if k in ("MQ", "C", "D") else "-",
                     rate(absent[k] != absent["E03"], np.ones(len(absent[k]), bool)),
                 ]
             )
@@ -212,11 +247,12 @@ def replay_report(stages, cohorts):
             "MRR",
             "First gain CI",
             "vs MQ CI",
+            "vs Q CI",
             "Absent first changed",
         ],
         rows,
     )
-    table(["Head", "Rival", "N", "Won", "Tied", "Win rate"], slices)
+    table(["Head", "Rival", "N", "Won", "Tied", "Win rate", "Strict wins"], slices)
 
 
 def main():
@@ -228,6 +264,11 @@ def main():
     scores = {"E03": load("scores.json")}
     rows = []
     print("# P7 exploratory measurements\n")
+    print(
+        "See the [protocol and decisions](p7.md) for definitions. "
+        "Intervals in brackets are Wilson 95% bounds. Gain columns show paired "
+        "bootstrap 95% bounds. All results use development data.\n"
+    )
     for name in ["logistic"] + (["challengers"] if args.all else []):
         stage = load(name + ".json")
         stages.append(stage)

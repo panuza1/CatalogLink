@@ -92,3 +92,46 @@ def test_weighted_bootstrap():
     assert np.allclose(
         boot_f1(w, np.array([True, False, True]), np.array([True, True, False])), [0.5, 0.8]
     )
+
+
+def test_pairwise_weights_and_misses():
+    import numpy as np
+
+    from cataloglink.evaluation.p7.challengers import differences
+
+    groups = [
+        ("a", "x", ["z", "y", "x", "w"], 0),
+        ("b", "y", ["z", "y"], 4),
+        ("c", None, ["z"], 6),
+        ("d", "w", ["x"], 7),
+        ("e", "w", ["w"], 8),
+    ]
+    x, y, w, stats = differences(groups, np.arange(9).reshape(-1, 1))
+    assert x.ravel().tolist() == [2, -2, 1, -1, 1, -1]
+    assert y.tolist() == [1, 0] * 3
+    assert w.tolist() == [0.25] * 4 + [0.5] * 2
+    assert stats == dict(absent=1, miss=1, no_rival=1, used=2, comparisons=3)
+
+
+def test_endpoint_weights():
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from cataloglink.evaluation.p7.report import weights
+
+    a, b = [SimpleNamespace(cluster_id=i) for i in range(2)]
+    w = weights(
+        [SimpleNamespace(left=left, right=right) for left, right in [(a, a), (a, b), (b, b)]]
+    )
+    assert w.shape == (2000, 3)
+    assert np.all(w[:, 0] + w[:, 2] == 2)
+    assert np.all(w[:, 1] == w[:, 0] * w[:, 2])
+
+
+def test_gate_before_rounding():
+    from cataloglink.evaluation.p7.report import pair_pass
+
+    assert not pair_pass(0.029129, 0.035, 68, 0.00344)
+    assert not pair_pass(0.03, 0, 50, 0)
+    assert pair_pass(0.03, 0, 50, 0.001)

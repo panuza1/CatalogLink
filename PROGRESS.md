@@ -2,11 +2,13 @@
 
 [PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
 
-Updated 2026-12-27 · Plan revision 2 · Stage — P7 development
+Updated 2026-12-27 · Plan revision 2 · Stage — P7 exploratory evaluation complete
 
 ## Current state
 
 The repository copies of the three planning files are canonical. P0 through P6 are complete for the human-reviewed research demo. The locked benchmark missed the ranking and strong-route gates. The release retains mandatory human confirmation and has strong suggestions disabled.
+
+P7.0 through P7.4 are complete offline. See [decisions](reports/p7.md). P7.5 is blocked pending genuinely independent evidence.
 
 ## Checkpoint ledger
 
@@ -24,6 +26,7 @@ The repository copies of the three planning files are canonical. P0 through P6 a
 | P7.1 blind review and lock development slices | Recorded | See checkpoint entry below | Next establish five train-only folds. |
 | P7.2 isolate training families | Recorded | See checkpoint entry below | Next P7.3, freeze feature selection on train folds. |
 | P7.3 compare logistic control and title evidence | Recorded | See checkpoint entry below | Next P7.4, test interactions and remaining ranking errors on the preselected MQ inputs against E03, MQ and simpler Q. |
+| P7.4 evaluate shallow boosting and pairwise ranking offline | Recorded | See checkpoint entry below | Stop at P7.5 pending an independently screened and adjudicated holdout under PLAN section 11.4. No WDC resplit qualifies. |
 | Supplier pilot | Outside v1 | Permission, sampling plan and adjudicated results | Keep export human-confirmed |
 
 ## Evidence register
@@ -109,6 +112,12 @@ Next P7.3, freeze feature selection on train folds.
 
 ### 2026-12-27 - Codex - P7.3 compare logistic control and title evidence
 
-Ruff and 52 tests passed. Two complete runs of python -m cataloglink.evaluation.p7.sweep produced identical scores. The initial partial run stopped at 1.19e-6 sparse drift on fold 3. Matching the index accumulation order restored parity at 1e-6. First full run used 4.64 CPU seconds, 4.93 elapsed, peak tree 187437056 bytes. See [tables](reports/p7-metrics.md). MQ selected by train mean best F1 (0.82263 vs Q 0.82249). MQ gained 0.03214 validation F1 but CI crossed zero and matched hard FPR fell only 4.2 points. Its top-1 gain CI touched zero and 20 hard false positives combined code disagreement with matching quantity evidence. Q alone cleared exploratory pair and first-rank screens and quantity discrimination, but model recall fell too far. Q remains a secondary comparison on reused validation.
+Ruff and 52 tests passed. Two complete runs of python -m cataloglink.evaluation.p7.sweep produced identical scores. The initial partial run stopped at 1.19e-6 sparse drift on fold 3. Matching the index accumulation order restored parity at 1e-6. First full run used 4.64 CPU seconds, 4.93 elapsed, peak tree 187437056 bytes. See [tables](reports/p7-metrics.md). MQ selected by train mean best F1 (0.82263 vs Q 0.82249). MQ gained 0.03214 validation F1 but CI crossed zero and matched hard FPR fell only 4.2 points. Its top-1 gain CI touched zero and 20 hard false positives combined code disagreement with matching quantity evidence. Correction at P7.4: Q gained 0.029129 F1, below 0.03. Q cleared first-rank and quantity screens but lost too much model recall. Q remains a secondary comparison on reused validation.
 
 Next P7.4, test interactions and remaining ranking errors on the preselected MQ inputs against E03, MQ and simpler Q.
+
+### 2026-12-27 - Codex - P7.4 evaluate shallow boosting and pairwise ranking offline
+
+On main after 6b28f12, Python 3.11.9 CPU. [Decisions and reproduction](reports/p7.md) and [aggregate measurements](reports/p7-metrics.md). All six configurations reproduced saved scores. Ruff and 55 tests passed. C cleared the validation pair screen vs E03 (F1 0.63520, gain CI 0.01426 to 0.07298), but its advantage over Q remains uncertain and top-three fell to 327/400. D placed 221/400 first. Correction to the earlier P7.3 assessment: Q gained 0.029129 F1, below 0.03. Q is the exploratory ranking lead at 242/400, gain CI 0.005 to 0.0525. Quantity passed, model discrimination failed. Q fictional load passed at 42.76 ms p95, 28.21 s batch and 0.538 GiB peak tree RSS. No promotion. E03 remains unchanged. Reprint private-run aggregates with python -m cataloglink.evaluation.p7.report --all.
+
+Stop at P7.5 pending an independently screened and adjudicated holdout under PLAN section 11.4. No WDC resplit qualifies.

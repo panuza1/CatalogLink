@@ -2,11 +2,11 @@
 
 [PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
 
-Revision 1 · 2026-12-27 · Entry point for the next session
+Revision 2 · P7 planning handoff
 
 ## Resume instruction
 
-Read PROGRESS.md, then PLAN.md, then this document. Confirm the latest user instruction authorizes development. The current instruction covers planning only. No implementation exists from this session. Start at P0 after authorization. Preserve user changes and never assume an empty workspace.
+Read PROGRESS.md for the closed study, then section 11 of [PLAN.md](PLAN.md) and this handoff. P7 is a proposal only. Await implementation authorization. The P0–P6 instructions below are historical context.
 
 The goal is to take a supplier CSV through retrieval, supervised ranking, human adjudication and an auditable export on a 4 GB RTX 3050 machine with 32 GB RAM. A retailer should be able to see why the top candidate may be wrong. A reviewer must confirm every exported link.
 
@@ -61,12 +61,21 @@ First prove deterministic normalization, input rejection, conflict detection and
 
 Update PROGRESS with evidence and a single next step. Update this handoff with current branch, commit, environment, active artifact IDs, last passing test, known failures and next command when those exist. Keep PLAN as decision authority and document any revisions. Do not report implementation, user impact or benchmark results without evidence.
 
-Current branch, commit, environment, artifact IDs and last passing test are unknown or absent. Next action after authorization is workspace inspection and P0.
-
-## Current resume point · 2026-12-27
+## Completed P0–P6 baseline · 2026-12-27
 
 Branch `main` in [panuza1/CatalogLink](https://github.com/panuza1/CatalogLink). P0 through P6 are complete for the human-reviewed research demo. The application and qualification commit is `b3ee7f3`. The checkout is under the Windows user profile.
 
 Use Python 3.11.9 with uv and the lockfile. Ruff and 25 tests passed locally using a fresh pytest temp directory under `var/`. The freeze code is `ba447ca`. The private E03 bundle is under `var/studies/wdc80-small-unseen-v1-locked/` with SHA-256 `40bdd27d636bd7bd32421a0d7759a2cfe27540b0570b72e0ab2b7772f89a67af`. The single locked test has run. Leave its outputs and thresholds intact. New confirmatory research requires a fresh holdout.
 
 The [qualification report](reports/wdc80-small-unseen-v1/release.md) records the failed pair F1, top-1 and strong-route gates, passed CPU load checks and inconclusive CUDA parity. The [reproduction report](reports/p6-reproduction.md) records the offline image, local archive and restore drill. The current runnable entry point is `uv run --no-sync python scripts/demo.py --output var/demo-new` after a locked install.
+
+## P7 resume point
+
+Audited `main` at `ca58a97`. No P7 training, threshold selection, implementation or new test scoring has occurred. Keep `wdc80-small-unseen-v1` closed, strong suggestions disabled and every mapping human-confirmed. The prior test aggregates informed this plan. Do not invoke `evaluate-test`, reopen test examples, overwrite the study or create a second run directory for that holdout.
+
+**First authorized checkpoint** — reproduce E03 on validation only. Start with `read_development`, `build_replay`, the verified frozen bundle and `evaluate_replay`. The existing `evaluate-validation` command runs E00/E01. Confirm validation assignment SHA-256 `d1b5e5cd1ee8b20991d221ff7bbbe893d1b06348a7540a32743188fef1545362`, 399 candidate hits, 231 first positions and 336 top-three hits out of 400 answerable queries. Reconcile pair counts against [E03 evidence](reports/p3-ablation.json). Stop on unexplained drift.
+
+1. Save a private development manifest and fixed candidate sets. Verify the development-only access guard and entity-disjoint training folds before fitting. Keep per-row examples and learned artifacts under ignored `var/`.
+2. Complete the blinded P7.1 review and lock the variant slices. Record error counts, ambiguous labels, extraction coverage and false conflicts. Select at most two supported feature families.
+3. Run A–D in section 11 order with the stated stop conditions. Compare each head to E03 and the simpler incumbent. Report pair, variant and ranking decisions separately with uncertainty, resource use and failure cases. Preserve existing service behavior during research.
+4. Update PROGRESS and this handoff at future execution checkpoints. Publish aggregate evidence only. If an eligible independent holdout is unavailable, record exploratory results and stop before confirmation. Any later one-shot comparison requires the P7.5 protocol and a new study ID.

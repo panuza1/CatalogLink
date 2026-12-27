@@ -2,7 +2,7 @@
 
 [PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
 
-Updated 2026-12-27 · Plan revision 3 · Stage — P8 planning only
+Updated 2026-12-27 · Plan revision 4 · Stage — P8 feasibility NO-GO
 
 ## Current state
 
@@ -27,8 +27,10 @@ P7.0 through P7.4 are complete offline. See [decisions](reports/p7.md). P7.5 is 
 | P7.2 isolate training families | Recorded | See checkpoint entry below | Next P7.3, freeze feature selection on train folds. |
 | P7.3 compare logistic control and title evidence | Recorded | See checkpoint entry below | Next P7.4, test interactions and remaining ranking errors on the preselected MQ inputs against E03, MQ and simpler Q. |
 | P7.4 evaluate shallow boosting and pairwise ranking offline | Recorded | See checkpoint entry below | Stop at P7.5 pending an independently screened and adjudicated holdout under PLAN section 11.4. No WDC resplit qualifies. |
-| P8.0–1 | Proposed | Source rights and historical exclusion coverage | Verify feasibility before collection |
-| P8.2–3 | Blocked | Preregistration, power, dual review and signed reference labels | Await source clearance |
+| P8.0 | Assessed, blocked | [Source and ground truth review](reports/p8-feasibility.md) | Obtain signed scope and independently authored source evidence |
+| P8.1 | Assessed, blocked | Protected historical coverage unverified | Require existing custodian evidence without reopening v1 |
+| P8.2 | Assessed, NO-GO | [Power and labor sensitivity](reports/p8-feasibility.md) | No powered, staffed frame approved |
+| P8.3 | Stopped | Dual review and signed reference labels | No annotation |
 | P8.4–5 | Blocked | Frozen Q parity, fictional rehearsal and external consumption registry | No holdout access |
 | Supplier pilot | Outside v1 | Permission, sampling plan and adjudicated results | Keep export human-confirmed |
 
@@ -130,3 +132,11 @@ Stop at P7.5 pending an independently screened and adjudicated holdout under PLA
 Reviewed main at 8aa868d, P7 reports, the scoring and policy paths, replay assumptions and the directory-local qualification guard. Checked the [USDA terms](https://fdc.nal.usda.gov/api-guide/) and [ABO registry](https://registry.opendata.aws/amazon-berkeley-objects/). Both are catalog leads. Neither establishes independent query provenance or adjudicated truth. A protected historical overlap check and an independently verifiable Q scorer are outstanding. All P8 sample sizes and gates are prospective. No data collected, models run, tests executed or locked split opened for this revision.
 
 Next decision is P8.0 source feasibility with the rights owner and independent custodian. Keep the existing human-reviewed demo unchanged.
+
+### 2026-12-27 · P8.0–2 feasibility disposition
+
+Pushed the reviewed plan as 74b2943 after baseline 8aa868d. [Feasibility evidence](reports/p8-feasibility.md) records six public source groups and an authorized pilot path. No qualified independent data, historical exclusion attestation or verified Q parameter file was established. Verified E03, encoder files, P7 cache and prediction hashes read-only. No locked split access, data acquisition, training, annotation or holdout scoring.
+
+Two identical runs of `python scripts/p8_feasibility.py` simulated 50,000 invented studies per scenario. Moderate 4,000/500 power was 80.48% for top-1 and 70.63%/70.51% for quantity/model rival wins. These are planning sensitivities only. At the floor, two reviewers and an adjudicator would need an estimated 1,268–2,537 person-hours under the stated assumptions. No staffing or preregistration is approved.
+
+**NO-GO for P8.3.** Next step is an owner and custodian feasibility decision on rights and historical coverage, with no collection or model changes.

@@ -2,7 +2,7 @@
 
 [PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
 
-Revision 3 · P7 development complete · [P8 evaluation plan](#12-p8-independent-evaluation-and-data-quality)
+Revision 4 · P7 development complete · [P8 feasibility NO-GO](reports/p8-feasibility.md)
 
 ## 1. Product decision
 
@@ -213,7 +213,9 @@ For B, prioritize typed model family, suffix and exact part-number agreement wit
 
 ## 12. P8 Independent Evaluation and Data Quality
 
-**Planning only, anchored to 8aa868d.** P8 is the path to the P7.5 confirmation gate. Keep E03 deployed unchanged, strong suggestions off and every export human-confirmed. Q stays offline. No other challenger, hybrid, new feature, retraining on holdout, calibration, threshold search or second look. No access to the original locked test, including for overlap checks. Earlier test instructions are historical.
+**NO-GO before P8.3.** The [feasibility review](reports/p8-feasibility.md) covers P8.0–2 against baseline 8aa868d and planning commit 74b2943. No source, exclusion audit or powered study design passed admission. P8 is the path to the P7.5 confirmation gate. Keep E03 deployed unchanged, strong suggestions off and every export human-confirmed. Q stays offline. No other challenger, hybrid, new feature, retraining on holdout, calibration, threshold search or second look. No access to the original locked test, including for overlap checks. Earlier test instructions are historical.
+
+Reopen feasibility only with documented source permission, independent historical coverage and an aggregate capacity estimate. Verify Q availability and staffing before committing annotation effort. The remaining sections define unchanged future requirements. No selection, enrollment or preregistration is active.
 
 ### Audit and scope
 
@@ -224,6 +226,8 @@ For B, prioritize typed model family, suffix and exact part-number agreement wit
 - [Qualification](src/cataloglink/evaluation/qualification.py) opens the old test and guards only its output directory. Never invoke it for P8. [Structural audit](reports/data-audit.md) records file hashes, insufficient for entity exclusion. No comprehensive protected overlap index is established by these reports.
 
 ### P8.0 — rights and source decision
+
+**Blocked.** The [source register review](reports/p8-feasibility.md#p80--source-screen) adds PriceRunner, ProMap, Leipzig and Alaska. No reviewed public release establishes the required complete catalog, independently authored offers and verified natural absences. Prioritize a rights-cleared prospective catalog and supplier pair with both variant types.
 
 The data owner and custodian must sign a source register before acquiring records. Record provider, release/date, collection method, field list, territories, exact terms URL and archived terms digest, commercial restrictions, allowed local processing, matching, independent annotation, retention/deletion, derived labels, publication, attribution and revocation procedure. Verify the applicable release and any conflicting notices. Restrict to approved English product fields. Exclude personal data, images, reviews, credentials and unlicensed third-party text. Keep inputs, evidence, identifiers, artifacts and row outputs private. Publish permitted aggregates and required credits only. No scraping, paid API or data upload.
 
@@ -238,6 +242,8 @@ Select one domain and fixed source pair before sampling. Require independent pro
 
 ### P8.1 — prove independence before inclusion
 
+**Unverified.** No comprehensive protected index or signed equivalent was identified in the audited project evidence. Overlap counts remain unknown. An independent custodian must demonstrate coverage without accessing the original test. Perform no enrollment on file hashes alone.
+
 An independent custodian inventories historical supervised training, mining, validation, reviewed examples, pilots, annotation calibration and prior evaluations. Require an **existing** protected exclusion manifest or independently issued equivalent attestation covering the sealed study, including family keys and near-duplicate coverage. Never rebuild it from the old test, query that split or disclose its rows. If coverage is missing, stop confirmation. Document opaque MiniLM pretraining separately. Restrict claims to audited task data and record residual pretraining uncertainty.
 
 1. Pin snapshot digests and source lineage. Normalize identifiers with check digits and leading zeros preserved, resolve brand aliases, manufacturer part numbers, family stems and revisions. Link shared IDs, canonical URLs, known aliases and family evidence. Treat identifier collisions as disputes.
@@ -246,6 +252,8 @@ An independent custodian inventories historical supervised training, mining, val
 4. File signed coverage, rule versions, counts by exclusion reason, remaining independent components and zero unresolved cross-partition links. Return only eligibility and aggregate counts to researchers. A zero count without coverage is insufficient.
 
 ### P8.2 — preregister the sample and analysis
+
+**Insufficient evidence.** The [synthetic sensitivity calculation](scripts/p8_feasibility.py) found roughly 70% marginal power for each 500-family variant slice under moderate assumptions. A 6,000/1,500 study with 1,000 families per slice is a costing scenario only. Higher dependence can make the required design exceed the catalog cap. Preserve all floors and safeguards below. Require independent evidence for discordance, design effects, staffing and feasibility before registering any final size.
 
 Before holdout label access, lock the target population, source/time strata, sampling frame, seed 42, ordered reserve, catalog, rubric, exclusions, endpoints, uncertainty, multiplicity and failure rules. Use a disjoint rehearsal for workload and power assumptions. No score-based sampling. One English query per independent family, sampled by seeded hash within strata. Freeze a real catalog of at most 10,000 unique SKUs. Require a single exact sellable target or verified natural absence. Preserve an audit of the source mix and rejection rates.
 

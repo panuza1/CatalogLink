@@ -2,11 +2,11 @@
 
 [PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
 
-Revision 3 · P8 planning handoff
+Revision 4 · P8 feasibility handoff
 
 ## Resume instruction
 
-Read [PLAN section 12](PLAN.md#12-p8-independent-evaluation-and-data-quality), PROGRESS.md and the P8 resume point below. This revision covers planning only. All earlier build and test instructions are historical context.
+Read [feasibility evidence](reports/p8-feasibility.md), [PLAN section 12](PLAN.md#12-p8-independent-evaluation-and-data-quality), PROGRESS.md and the P8 resume point below. Stop before P8.3. All earlier build and test instructions are historical context.
 
 The goal is to take a supplier CSV through retrieval, supervised ranking, human adjudication and an auditable export on a 4 GB RTX 3050 machine with 32 GB RAM. A retailer should be able to see why the top candidate may be wrong. A reviewer must confirm every exported link.
 
@@ -73,7 +73,7 @@ The [qualification report](reports/wdc80-small-unseen-v1/release.md) records the
 
 Planning baseline [8aa868d](https://github.com/panuza1/CatalogLink/commit/8aa868d) on main. P7.0–P7.4 are complete. [P7 decisions](reports/p7.md) and [metrics](reports/p7-metrics.md) remain exploratory. Q passed the development ranking and quantity screens. Its F1 gain was 0.029129 and model discrimination failed. C and D are outside P8. E03 remains deployed with strong suggestions disabled and human confirmation mandatory.
 
-**Next authorized planning decision** is P8.0 in [PLAN section 12](PLAN.md#12-p8-independent-evaluation-and-data-quality). Name the rights owner, independent custodian, two reviewers and adjudicator. Review source terms and provenance before requesting records. USDA and Amazon Berkeley Objects are catalog leads only. Find an independently authored, authorized supplier side. No acquisition, outreach, annotation, implementation or evaluation is authorized by this handoff.
+**NO-GO for P8.3.** P8.0–2 feasibility review followed planning commit 74b2943 on main. No source is cleared. PriceRunner and ProMap are reference leads only. Reopen with a rights owner and independent custodian who can supply written scope, proof of catalog completeness, upstream lineage and protected historical coverage. Request aggregate feasibility evidence first, subject to authorization. No outreach, acquisition or annotation has begun.
 
 Before committing collection effort, confirm that an existing protected historical exclusion index or equivalent attestation can cover the sealed study without reopening it. Verify Q artifact availability separately. P7 saved predictions and the benchmark refits Q. Never treat either as a frozen model. Missing rights, independence, artifact parity, reviewers or power means stop at feasibility.
 
@@ -85,4 +85,6 @@ Before committing collection effort, confirm that an existing protected historic
 | P8.4 | Frozen E03 and Q, exact P7 cutoffs, private manifests and successful fictional rehearsal |
 | P8.5 | External consumption record before scoring, common candidate digest, one paired comparison and aggregate disposition |
 
-No P8 run command exists. Do not use the old qualification entry point, rerun P7 sweeps on new data, fit on holdout, tune thresholds or substitute WDC or synthetic examples. Keep P7.5 blocked until all independent confirmation prerequisites are met. See PROGRESS for historical tests and checkpoint outcomes.
+The only feasibility command is `python scripts/p8_feasibility.py` in the CPU environment. It uses invented outcomes and performs no model evaluation. The 500-family variant floor missed 80% power under moderate assumptions. The larger stress design exceeds the SKU cap. Verify dependency estimates, cost, two reviewers and a third adjudicator before approving any study. No sample size increase is authorized yet.
+
+P7 logistic predictions matched the reference hash but no independent Q loader was verified. A later authorized freeze must preserve all 19 features and reproduce the pinned development scores exactly. Do not use the old qualification entry point, rerun P7 sweeps on new data, fit on holdout, tune thresholds or substitute WDC or synthetic examples. Keep P7.5 blocked until all independent confirmation prerequisites are met.

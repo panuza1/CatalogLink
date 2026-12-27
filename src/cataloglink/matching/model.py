@@ -8,6 +8,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
 from cataloglink.contracts import CatalogItem, ProductText
+from cataloglink.matching.dense import DenseEncoder
 from cataloglink.matching.normalize import Normalized, normalize_product
 
 PREPROCESSING = "nfkc-units-v1"
@@ -95,6 +96,11 @@ class TrainingPair:
 class Matcher:
     vectorizer: TfidfVectorizer
     scorer: LogisticRegression | None = None
+    encoder: DenseEncoder | None = None
+
+    @property
+    def feature_names(self) -> tuple[str, ...]:
+        return (*FEATURES, "dense_cosine") if self.encoder else FEATURES
 
     @classmethod
     def fit(
@@ -124,12 +130,17 @@ class Matcher:
         sparse_left = self.vectorizer.transform([row.lexical for row in left])
         sparse_right = self.vectorizer.transform([row.lexical for row in right])
         similarities = np.asarray(sparse_left.multiply(sparse_right).sum(axis=1)).ravel()
-        return np.array(
+        features = np.array(
             [
                 compare(a, b, float(sim))[0]
                 for a, b, sim in zip(left, right, similarities, strict=True)
             ]
         )
+        if self.encoder is None:
+            return features
+        a = self.encoder.encode([row.semantic for row in left])
+        b = self.encoder.encode([row.semantic for row in right])
+        return np.column_stack((features, np.einsum("ij,ij->i", a, b)))
 
     def score_pairs(self, pairs: Sequence[TrainingPair], mode: str) -> np.ndarray:
         if mode == "exact":
@@ -141,15 +152,23 @@ class Matcher:
             )
         return self.scorer.predict_proba(self.pair_features(pairs))[:, 1]
 
-    def index(self, items: Iterable[CatalogItem]) -> "CatalogIndex":
-        return CatalogIndex(self, items)
+    def index(
+        self, items: Iterable[CatalogItem], *, encoder: DenseEncoder | None = None
+    ) -> "CatalogIndex":
+        return CatalogIndex(self, items, encoder=encoder or self.encoder)
 
 
 class CatalogIndex:
-    def __init__(self, matcher: Matcher, items: Iterable[CatalogItem]) -> None:
+    def __init__(
+        self, matcher: Matcher, items: Iterable[CatalogItem], *, encoder: DenseEncoder | None = None
+    ) -> None:
         self.matcher = matcher
         self.items = tuple(sorted(items, key=lambda item: item.sku_id))
         self.normalized = [normalize_product(item.text) for item in self.items]
+        self.encoder = encoder
+        self.dense_matrix = (
+            encoder.encode([item.semantic for item in self.normalized]) if encoder else None
+        )
         self.matrix = (
             matcher.vectorizer.transform([item.lexical for item in self.normalized])
             if self.items
@@ -169,13 +188,23 @@ class CatalogIndex:
     def rank(self, text: ProductText, *, mode: str = "sparse", budget: int = 20) -> list[Ranked]:
         query = normalize_product(text)
         similarities = self._sparse(query) if mode != "exact" else {}
+        dense = None
+        if mode in ("dense", "union") or self.matcher.encoder is not None:
+            if self.encoder is None or self.dense_matrix is None:
+                raise ValueError("dense mode requires the pinned encoder")
+            dense = self.dense_matrix @ self.encoder.encode([query.semantic])[0]
         if mode == "exact":
             candidates = self.exact.get(query.title, [])[:budget]
-        elif mode == "sparse":
-            candidates = sorted(
-                (i for i, value in similarities.items() if value > 0),
-                key=lambda i: (-similarities[i], i),
-            )[:budget]
+        elif mode in ("sparse", "dense", "union"):
+            candidates = []
+            if mode != "dense":
+                candidates = sorted(
+                    (i for i, value in similarities.items() if value > 0),
+                    key=lambda i: (-similarities[i], i),
+                )[:budget]
+            if mode != "sparse":
+                dense_ids = np.argsort(-dense, kind="stable")[:budget].tolist()
+                candidates = list(dict.fromkeys((*candidates, *dense_ids)))
         else:
             raise ValueError("unknown retrieval mode")
         if not candidates:
@@ -184,14 +213,22 @@ class CatalogIndex:
             *(compare(query, self.normalized[i], similarities.get(i, 0.0)) for i in candidates),
             strict=True,
         )
+        feature_array = np.asarray(feature_rows)
+        if self.matcher.encoder is not None:
+            feature_array = np.column_stack((feature_array, dense[candidates]))
         scores = (
             np.ones(len(candidates))
             if mode == "exact"
-            else self.matcher.scorer.predict_proba(np.asarray(feature_rows))[:, 1]
+            else self.matcher.scorer.predict_proba(feature_array)[:, 1]
         )
         ranked = [
             Ranked(
-                self.items[i].sku_id, float(score), similarities.get(i, 0.0), None, conflict, known
+                self.items[i].sku_id,
+                float(score),
+                similarities.get(i, 0.0),
+                float(dense[i]) if dense is not None else None,
+                conflict,
+                known,
             )
             for i, score, conflict, known in zip(
                 candidates, scores, conflicts, evidence, strict=True

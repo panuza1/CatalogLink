@@ -8,6 +8,7 @@ from cataloglink.evaluation.metrics import (
     pair_metrics,
     replay_metrics,
 )
+from cataloglink.matching.bundle import read_bundle, write_bundle
 from cataloglink.matching.model import Matcher, Ranked, TrainingPair, compare
 from cataloglink.matching.normalize import normalize, normalize_product
 from cataloglink.matching.policy import Policy
@@ -79,3 +80,21 @@ def test_retrieval_has_stable_ties_and_no_empty_false_hits():
     assert [r.sku_id for r in index.rank(a, mode="exact")] == ["1", "2"]
     assert [r.sku_id for r in index.rank(a)][:2] == ["1", "2"]
     assert index.rank(ProductText("🪐")) == []
+
+
+def test_bundle_roundtrip_preserves_scores_and_checks_digest(tmp_path):
+    a = ProductText("Aster X4 256GB", "Aster")
+    b = ProductText("Orion bowl", "Orion")
+    pairs = [TrainingPair(a, a, 1), TrainingPair(a, b, 0)]
+    matcher = Matcher.fit(pairs, [a, b])
+    path = tmp_path / "bundle.json"
+    policy = Policy(None, 0.0, 0.2)
+    checksum = write_bundle(path, matcher, policy, "sparse", 0.5, {"study_id": "fictional"})
+    loaded = read_bundle(path, checksum)
+    assert loaded.policy == policy
+    assert loaded.matcher.score_pairs(pairs, "sparse") == pytest.approx(
+        matcher.score_pairs(pairs, "sparse"), abs=1e-7
+    )
+    path.write_bytes(path.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="checksum mismatch"):
+        read_bundle(path, checksum)

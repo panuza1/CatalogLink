@@ -49,9 +49,7 @@ def build_replay(
     group_sizes = Counter(len(group) for group in groups.values())
     if group_sizes != {2: expected_clusters}:
         observed = dict(sorted(group_sizes.items()))
-        raise ValueError(
-            f"expected {expected_clusters} two-offer groups, found {observed}"
-        )
+        raise ValueError(f"expected {expected_clusters} two-offer groups, found {observed}")
 
     ordered_clusters = sorted(groups, key=lambda cluster: _order(seed, cluster))
     absent = set(ordered_clusters[: len(groups) * absence_percent // 100])

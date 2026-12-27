@@ -14,6 +14,7 @@ from cataloglink.evaluation.metrics import (
     select_policy,
 )
 from cataloglink.evaluation.replay import Replay, build_replay
+from cataloglink.matching.dense import DenseEncoder
 from cataloglink.matching.model import Matcher, TrainingPair
 
 
@@ -22,10 +23,15 @@ def training_pairs(pairs: list[LabeledPair]) -> list[TrainingPair]:
 
 
 def evaluate_replay(
-    model: Matcher, replay: Replay, mode: str, budget: int = 20
+    model: Matcher,
+    replay: Replay,
+    mode: str,
+    budget: int = 20,
+    *,
+    encoder: DenseEncoder | None = None,
 ) -> tuple[list[QueryResult], dict]:
     started = perf_counter()
-    index = model.index(replay.catalog)
+    index = model.index(replay.catalog, encoder=encoder)
     build_seconds = perf_counter() - started
     results = []
     latencies = []

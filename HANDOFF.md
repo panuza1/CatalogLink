@@ -65,8 +65,8 @@ Current branch, commit, environment, artifact IDs and last passing test are unkn
 
 ## Current resume point · 2026-12-27
 
-Branch `main` in [panuza1/CatalogLink](https://github.com/panuza1/CatalogLink). P0 through P4 passed and P5 completed with a research-demo disposition. The checkout is under the Windows user profile.
+Branch `main` in [panuza1/CatalogLink](https://github.com/panuza1/CatalogLink). P0 through P6 are complete for the human-reviewed research demo. The application and qualification commit is `b3ee7f3`. The checkout is under the Windows user profile.
 
 Use Python 3.11.9 with uv and the lockfile. Ruff and 25 tests passed locally using a fresh pytest temp directory under `var/`. The freeze code is `ba447ca`. The private E03 bundle is under `var/studies/wdc80-small-unseen-v1-locked/` with SHA-256 `40bdd27d636bd7bd32421a0d7759a2cfe27540b0570b72e0ab2b7772f89a67af`. The single locked test has run. Leave its outputs and thresholds intact. New confirmatory research requires a fresh holdout.
 
-The [P4 checkpoint](reports/p4-service.md) records E03 CLI/service parity. The [qualification report](reports/wdc80-small-unseen-v1/release.md) records the failed pair F1, top-1 and strong-route gates and the passed CPU load checks. Next verify the final CPU image and complete P6 reproduction evidence.
+The [qualification report](reports/wdc80-small-unseen-v1/release.md) records the failed pair F1, top-1 and strong-route gates, passed CPU load checks and inconclusive CUDA parity. The [reproduction report](reports/p6-reproduction.md) records the offline image, local archive and restore drill. The current runnable entry point is `uv run --no-sync python scripts/demo.py --output var/demo-new` after a locked install.

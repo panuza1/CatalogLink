@@ -11,7 +11,7 @@ uv sync --locked --python 3.11
 uv run --no-sync python scripts/demo.py --output var/demo-first
 ```
 
-The [runbook](reports/runbook.md) covers the loopback UI, the CPU image, recovery and backup. Follow the [three-minute walkthrough](reports/demo.md) with the fictional catalog and offers.
+The [runbook](reports/runbook.md) covers the loopback UI, the CPU image, recovery and backup. Follow the [three-minute walkthrough](reports/demo.md) with the fictional catalog and offers. [Offline reproduction and restore results](reports/p6-reproduction.md)
 
 ## Verification
 

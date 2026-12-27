@@ -2,11 +2,11 @@
 
 [PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
 
-Updated 2026-12-27 · Plan revision 1 · Stage — P5 research qualification complete
+Updated 2026-12-27 · Plan revision 1 · Stage — P6 research demo complete
 
 ## Current state
 
-The repository copies of the three planning files are canonical. P0 through P4 passed. P5 completed the locked evaluation and synthetic load qualification. The quality gates support a human-reviewed research demo.
+The repository copies of the three planning files are canonical. P0 through P6 are complete for the human-reviewed research demo. The locked benchmark missed the ranking and strong-route gates. The release retains mandatory human confirmation and has strong suggestions disabled.
 
 ## Checkpoint ledger
 
@@ -19,7 +19,7 @@ The repository copies of the three planning files are canonical. P0 through P4 p
 | P3 | Passed for research | [Ablations and policy freeze](reports/p3-ablation.md) | Complete |
 | P4 | Passed | [Service walkthrough, parity and restart](reports/p4-service.md) | Complete |
 | P5 | Completed for research | [Locked results and operational disposition](reports/wdc80-small-unseen-v1/release.md) | Complete |
-| P6 | Verification in progress | [Runbook](reports/runbook.md), [model card](reports/model-card.md), [demo](reports/demo.md) and container reproduction | Verify the final CPU image |
+| P6 | Passed for research | [Offline reproduction and restore](reports/p6-reproduction.md), [runbook](reports/runbook.md), [model card](reports/model-card.md), [demo](reports/demo.md) | Complete |
 | Supplier pilot | Outside v1 | Permission, sampling plan and adjudicated results | Keep export human-confirmed |
 
 ## Evidence register
@@ -80,3 +80,7 @@ Verified the fictional local service and real frozen matching bundle before test
 Ran `python -m cataloglink.cli evaluate-test --study-dir var/studies/wdc80-small-unseen-v1-locked --study-id wdc80-small-unseen-v1 --pair var/downloads/80pair.zip --weights var/models/all-MiniLM-L6-v2 --train-manifest var/manifests/wdc.json` once with Python 3.11.9 and Torch 2.16.0+cpu. Test pair F1 was 0.399, candidate recall was 400/400, and top-1 was 258/400. Strong suggestions stayed disabled. The frozen bundle SHA-256 is `40bdd27d636bd7bd32421a0d7759a2cfe27540b0570b72e0ab2b7772f89a67af`.
 
 Ran the `benchmark` stage against that hash using 10,000 fictional SKUs and 1,000 supplier rows, with run output at `var/acceptance/p5-load`. All four operational gates passed. Ruff and 25 tests passed, including read-only and concurrent-review checks. Missing dense weights prevented startup as intended. The CPU build could not exercise CUDA ranking parity. [Qualification disposition](reports/wdc80-small-unseen-v1/release.md)
+
+### Session 008 · 2026-12-27 · P6 · Codex
+
+Shipped the application and research disposition in `b3ee7f3`. Hosted CI passed. Verified the fictional workflow in a new locked native environment and a network-disabled CPU container. Verified backup, restore and rollback for the fictional workflow and verified a separate restore using the frozen E03 model. The first offline image run completed, but the installed CLI differed from the committed source. Rebuilt and checked installed hashes against the checkout before exporting the final local image archive. Exact commands, image digest, archive checksum and row counts are in the [reproduction report](reports/p6-reproduction.md). The [demo](reports/demo.md) and [runbook](reports/runbook.md) use fictional fixtures. The locked study is closed.

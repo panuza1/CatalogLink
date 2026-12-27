@@ -6,6 +6,7 @@ from zipfile import BadZipFile
 
 from cataloglink.data.wdc import AuditError, audit, read_development
 from cataloglink.evaluation.replay import build_replay
+from cataloglink.evaluation.study import validation_study
 
 
 def _write(path: Path, content: bytes) -> None:
@@ -26,6 +27,12 @@ def main() -> None:
     prepare.add_argument("--pair", type=Path, required=True)
     prepare.add_argument("--absence", type=int, choices=(0, 20, 40), default=20)
     prepare.add_argument("--output", type=Path, required=True)
+    validate = stages.add_parser(
+        "evaluate-validation", help="run exact and sparse validation baselines"
+    )
+    validate.add_argument("--pair", type=Path, required=True)
+    validate.add_argument("--output", type=Path, required=True)
+    validate.add_argument("--private-errors", type=Path, required=True)
     args = parser.parse_args()
 
     try:
@@ -33,11 +40,24 @@ def main() -> None:
             report = audit(args.pair, args.multi, args.retrieved_on.isoformat())
             _write(args.output, (json.dumps(report, indent=2, sort_keys=True) + "\n").encode())
             print("WDC structural audit passed")
-        else:
+        elif args.command == "prepare":
             _, offers = read_development(args.pair, "validation")
             replay = build_replay(offers, absence_percent=args.absence)
             _write(args.output, replay.manifest)
             print(f"validation replay SHA-256 {replay.sha256}")
+        else:
+            if (
+                args.output == args.private_errors
+                or args.output.exists()
+                or args.private_errors.exists()
+            ):
+                raise FileExistsError
+            report, errors = validation_study(args.pair)
+            _write(
+                args.private_errors, (json.dumps(errors, indent=2, sort_keys=True) + "\n").encode()
+            )
+            _write(args.output, (json.dumps(report, indent=2, sort_keys=True) + "\n").encode())
+            print("WDC validation baseline completed")
     except FileExistsError:
         parser.exit(1, "output already exists\n")
     except AuditError as exc:

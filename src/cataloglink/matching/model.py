@@ -1,0 +1,200 @@
+from collections import defaultdict
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass
+
+import numpy as np
+from rapidfuzz.fuzz import ratio
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+
+from cataloglink.contracts import CatalogItem, ProductText
+from cataloglink.matching.normalize import Normalized, normalize_product
+
+PREPROCESSING = "nfkc-units-v1"
+FEATURES = (
+    "sparse_cosine",
+    "token_overlap",
+    "character_ratio",
+    "code_overlap",
+    "brand_agreement",
+    "brand_missing",
+    "description_missing",
+    "numeric_conflict",
+    "accessory_conflict",
+    "code_conflict",
+    "exact_title",
+)
+
+
+def _overlap(left: frozenset[str], right: frozenset[str]) -> float:
+    total = left | right
+    return len(left & right) / len(total) if total else 0.0
+
+
+def _disjoint(left: frozenset[str], right: frozenset[str]) -> bool:
+    return bool(left and right) and left.isdisjoint(right)
+
+
+def compare(left: Normalized, right: Normalized, sparse: float) -> tuple:
+    capacity = _disjoint(left.capacities, right.capacities)
+    pack = _disjoint(left.packs, right.packs)
+    accessory = left.accessory != right.accessory
+    code = _disjoint(left.codes, right.codes)
+    same_brand = bool(left.brand and left.brand == right.brand)
+    exact = left.title == right.title
+    conflicts = tuple(
+        name
+        for name, present in (
+            ("capacity", capacity),
+            ("pack", pack),
+            ("accessory", accessory),
+            ("model_code", code),
+        )
+        if present
+    )
+    corroborated = bool(
+        exact
+        or same_brand
+        or left.codes & right.codes
+        or _overlap(left.tokens, right.tokens) >= 0.5
+    )
+    features = (
+        sparse,
+        _overlap(left.tokens, right.tokens),
+        ratio(left.title, right.title) / 100,
+        _overlap(left.codes, right.codes),
+        float(same_brand),
+        float(not left.brand or not right.brand),
+        float(not left.description or not right.description),
+        float(capacity or pack),
+        float(accessory),
+        float(code),
+        float(exact),
+    )
+    return features, conflicts, corroborated
+
+
+@dataclass(frozen=True, slots=True)
+class Ranked:
+    sku_id: str
+    score: float
+    sparse: float
+    dense: float | None
+    conflicts: tuple[str, ...]
+    corroborated: bool
+
+
+@dataclass(frozen=True, slots=True)
+class TrainingPair:
+    left: ProductText
+    right: ProductText
+    label: int
+
+
+@dataclass(slots=True)
+class Matcher:
+    vectorizer: TfidfVectorizer
+    scorer: LogisticRegression | None = None
+
+    @classmethod
+    def fit(
+        cls, training: Sequence[TrainingPair], unique_train_text: Iterable[ProductText]
+    ) -> "Matcher":
+        vocabulary_input = sorted({normalize_product(text).lexical for text in unique_train_text})
+        vectorizer = TfidfVectorizer(
+            analyzer="char_wb",
+            ngram_range=(3, 5),
+            dtype=np.float32,
+            norm="l2",
+            max_features=100_000,
+        ).fit(vocabulary_input)
+        matcher = cls(vectorizer)
+        matcher.fit_scorer(training)
+        return matcher
+
+    def fit_scorer(self, training: Sequence[TrainingPair]) -> None:
+        features = self.pair_features(training)
+        self.scorer = LogisticRegression(random_state=42, max_iter=500).fit(
+            features, [pair.label for pair in training]
+        )
+
+    def pair_features(self, pairs: Sequence[TrainingPair]) -> np.ndarray:
+        left = [normalize_product(pair.left) for pair in pairs]
+        right = [normalize_product(pair.right) for pair in pairs]
+        sparse_left = self.vectorizer.transform([row.lexical for row in left])
+        sparse_right = self.vectorizer.transform([row.lexical for row in right])
+        similarities = np.asarray(sparse_left.multiply(sparse_right).sum(axis=1)).ravel()
+        return np.array(
+            [
+                compare(a, b, float(sim))[0]
+                for a, b, sim in zip(left, right, similarities, strict=True)
+            ]
+        )
+
+    def score_pairs(self, pairs: Sequence[TrainingPair], mode: str) -> np.ndarray:
+        if mode == "exact":
+            return np.array(
+                [
+                    float(normalize_product(pair.left).title == normalize_product(pair.right).title)
+                    for pair in pairs
+                ]
+            )
+        return self.scorer.predict_proba(self.pair_features(pairs))[:, 1]
+
+    def index(self, items: Iterable[CatalogItem]) -> "CatalogIndex":
+        return CatalogIndex(self, items)
+
+
+class CatalogIndex:
+    def __init__(self, matcher: Matcher, items: Iterable[CatalogItem]) -> None:
+        self.matcher = matcher
+        self.items = tuple(sorted(items, key=lambda item: item.sku_id))
+        self.normalized = [normalize_product(item.text) for item in self.items]
+        self.matrix = (
+            matcher.vectorizer.transform([item.lexical for item in self.normalized])
+            if self.items
+            else None
+        )
+        self.exact: dict[str, list[int]] = defaultdict(list)
+        for index, item in enumerate(self.normalized):
+            self.exact[item.title].append(index)
+
+    def _sparse(self, query: Normalized) -> dict[int, float]:
+        if self.matrix is None:
+            return {}
+        row = self.matcher.vectorizer.transform([query.lexical])
+        sims = (row @ self.matrix.T).tocsr()
+        return dict(zip(sims.indices.tolist(), sims.data.tolist(), strict=True))
+
+    def rank(self, text: ProductText, *, mode: str = "sparse", budget: int = 20) -> list[Ranked]:
+        query = normalize_product(text)
+        similarities = self._sparse(query) if mode != "exact" else {}
+        if mode == "exact":
+            candidates = self.exact.get(query.title, [])[:budget]
+        elif mode == "sparse":
+            candidates = sorted(
+                (i for i, value in similarities.items() if value > 0),
+                key=lambda i: (-similarities[i], i),
+            )[:budget]
+        else:
+            raise ValueError("unknown retrieval mode")
+        if not candidates:
+            return []
+        feature_rows, conflicts, evidence = zip(
+            *(compare(query, self.normalized[i], similarities.get(i, 0.0)) for i in candidates),
+            strict=True,
+        )
+        scores = (
+            np.ones(len(candidates))
+            if mode == "exact"
+            else self.matcher.scorer.predict_proba(np.asarray(feature_rows))[:, 1]
+        )
+        ranked = [
+            Ranked(
+                self.items[i].sku_id, float(score), similarities.get(i, 0.0), None, conflict, known
+            )
+            for i, score, conflict, known in zip(
+                candidates, scores, conflicts, evidence, strict=True
+            )
+        ]
+        return sorted(ranked, key=lambda row: (-row.score, row.sku_id))

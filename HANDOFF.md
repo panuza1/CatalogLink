@@ -65,8 +65,8 @@ Current branch, commit, environment, artifact IDs and last passing test are unkn
 
 ## Current resume point · 2026-12-27
 
-Branch `main` in [panuza1/CatalogLink](https://github.com/panuza1/CatalogLink). P0 passed. P1 passed locally and hosted CI is pending the first push. The planning documents at repository root are canonical. Windows directory creation under Documents failed, so the checkout is under the user profile.
+Branch `main` in [panuza1/CatalogLink](https://github.com/panuza1/CatalogLink). P0, P1 and P2 passed their implementation checkpoints. Hosted CI passed at `877ed1c`. The planning documents at repository root are canonical. The checkout is under the user profile.
 
-Use Python 3.11.9 with uv and the lockfile. `uv run --locked --no-sync pytest -q` passed 14 tests and Ruff passed. The [WDC audit](reports/data-audit.md) gives archive hashes and structural results. Private archive and replay manifests are under `var/`. No model bundle exists. The test split has been opened only by the structural audit.
+Use Python 3.11.9 with uv and the lockfile. `uv run --locked --no-sync pytest -q` passed 18 tests and Ruff passed. The [WDC audit](reports/data-audit.md) gives archive hashes and structural results. Private archive and replay manifests are under `var/`. No frozen model bundle exists. Only the structural audit has accessed the test split.
 
-Next, verify the hosted CI check and start P2 with E00 exact title retrieval and E01 sparse retrieval plus logistic scoring as defined in [PLAN.md](PLAN.md).
+Next, run the P3 MiniLM and train-only negative-mining comparisons with the seed-42 validation replay. Use the [P2 validation report](reports/p2-validation.md) as the baseline. Keep test scoring sealed until the freeze and service checkpoints are done.

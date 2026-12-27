@@ -2,11 +2,11 @@
 
 [PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
 
-Updated 2026-12-27 · Plan revision 1 · Stage — P0 passed, P1 verified locally
+Updated 2026-12-27 · Plan revision 1 · Stage — P2 passed
 
 ## Current state
 
-The repository copies of the three planning files are canonical. Phase 0 passed and Phase 1 passed its local checks. CI is configured for fictional data. Its hosted run is pending the first push.
+The repository copies of the three planning files are canonical. P0, P1 and P2 passed their implementation checkpoints. Sparse validation retrieves most true SKUs, with substantial ranking and policy misses. Test scoring remains sealed.
 
 ## Checkpoint ledger
 
@@ -14,9 +14,9 @@ The repository copies of the three planning files are canonical. Phase 0 passed 
 |---|---|---|---|
 | Design | Complete | PLAN sections 1–10 and GPT Sol handoff | Preserve revision 1 |
 | P0 | Passed | [Environment](reports/environment.md), [WDC audit](reports/data-audit.md), private manifest | Complete |
-| P1 | Verified locally | Ruff, 14 synthetic tests and two byte-identical validation replays | Verify hosted CI |
-| P2 | Next | Validation baseline JSON, error slices, resource profile | Measure exact and sparse paths |
-| P3 | Waiting on P2 | Ablations, policy selection log, frozen bundle hash | Evaluate MiniLM and mining independently |
+| P1 | Passed | Ruff, 14 synthetic tests, two byte-identical validation replays and [hosted CI](https://github.com/panuza1/CatalogLink/actions/runs/52080159431) | Complete |
+| P2 | Passed | [Validation baseline](reports/p2-validation.md), reproducible aggregate JSON, private error slices | Complete |
+| P3 | In progress | Ablations, policy selection log, frozen bundle hash | Evaluate MiniLM and mining independently |
 | P4 | Waiting on P3 | UI walkthrough, parity report, recovery test | Build CLI-to-service workflow |
 | P5 | Waiting on P4 | Locked test results, load and failure reports | Verify freeze before opening test labels for scoring |
 | P6 | Waiting on P5 | Reproduction log, restore drill, model card, demo | Package only supported claims |
@@ -61,4 +61,8 @@ Cloned the public repository on unborn `main` in a dedicated directory below the
 
 Both official WDC downloads ultimately returned HTTP 200. The structural audit passed without scoring the test split. The CPU probe's initial three-example fit predicted a single class with default regularization. The corrected probe exercises both classes and passed with the pinned environment. See the reports linked in the ledger.
 
-Implemented validated catalog and offer CSVs, separate text input, WDC adapters and reproducible validation replay. `uv run --locked --no-sync ruff check .` and `uv run --locked --no-sync pytest -q` passed. Running `python -m cataloglink.cli prepare --pair var/downloads/80pair.zip --output PATH` twice produced byte-identical manifests with SHA-256 `d1b5e5cd1ee8b20991d221ff7bbbe893d1b06348a7540a32743188fef1545362`. Each had 400 answerable and 100 absent queries. The release bundle and model remain pending. Next checkpoint is the P2 validation baseline once hosted CI is verified.
+Implemented validated catalog and offer CSVs, separate text input, WDC adapters and reproducible validation replay. `uv run --locked --no-sync ruff check .` and `uv run --locked --no-sync pytest -q` passed. Running `python -m cataloglink.cli prepare --pair var/downloads/80pair.zip --output PATH` twice produced byte-identical manifests with SHA-256 `d1b5e5cd1ee8b20991d221ff7bbbe893d1b06348a7540a32743188fef1545362`. Each had 400 answerable and 100 absent queries. Commit `877ed1c` passed hosted CI.
+
+### Session 004 · 2026-12-27 · P2
+
+Implemented and measured E00 exact title and E01 sparse logistic on validation. Ruff and 18 tests passed. A clean uv environment reproduced the aggregate results and private samples. The [baseline report](reports/p2-validation.md) has the exact command, timings and metrics. The sparse scorer reached 0.5599 pair F1, 99% candidate recall and 53.5% top-1. One correct strong suggestion is insufficient for the proposed release gates. Next run the P3 challengers before freezing a policy.

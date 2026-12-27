@@ -1,0 +1,72 @@
+# CatalogLink | GPT Sol implementation handoff
+
+[PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
+
+Revision 1 · 2026-12-27 · Entry point for the next session
+
+## Resume instruction
+
+Read PROGRESS.md, then PLAN.md, then this document. Confirm the latest user instruction authorizes development. The current instruction covers planning only. No implementation exists from this session. Start at P0 after authorization. Preserve user changes and never assume an empty workspace.
+
+The goal is to take a supplier CSV through retrieval, supervised ranking, human adjudication and an auditable export on a 4 GB RTX 3050 machine with 32 GB RAM. A retailer should be able to see why the top candidate may be wrong. A reviewer must confirm every exported link.
+
+## First session after build authorization
+
+1. Inspect the actual workspace, applicable instructions, Git root, status and existing docs. Select a dedicated CatalogLink directory if no project exists. Avoid initializing the entire Documents folder as a repository. Save these three Markdown bodies at project root, retaining Mermaid fences. Compare content before replacing any existing file. Mark the verified repository copy as canonical and record the transition in PROGRESS.
+2. Record OS, CPU, thread count, available RAM and disk, Python and uv versions, NVIDIA driver and available GPU memory. Confirm a CPU-only environment works before introducing CUDA. Do not change global drivers to unblock this project.
+3. Consult the [official WDC download page](https://webdatacommons.org/largescaleproductcorpus/wdc-products/) and record terms for intended local use and distribution. If rights remain unresolved, continue with fictional fixtures only and mark real-data gates blocked. Do not publish source offers or assume the repository code license covers data.
+4. Identify prepared archives for the exact PLAN variant. Record final URLs and SHA-256 values. Inspect compressed JSON Lines member names, map field suffixes explicitly and verify group sizes, offer counts and label invariants. Restrict test access to structural checks. Do not inspect test predictions or tune against test labels.
+5. Save reports/environment.md, reports/data-audit.md and a private var/manifests/wdc.json. Record P0 disposition. If access fails, log the exact failing step and continue independent synthetic work without marking P0 passed.
+
+## Build contracts
+
+| Component | Input | Output and invariant |
+|---|---|---|
+| Adapter | Raw supplier or WDC record | Validated identity plus separate text-only model input |
+| Normalizer | Text fields | Normalized values and explicit attributes, deterministic and idempotent |
+| Index builder | Catalog snapshot and fitted transforms | Immutable SKU ordering, sparse matrix and optional aligned dense matrix |
+| Retriever | Normalized query and index | Unique SKU candidates with channel scores and stable ordering |
+| Scorer | Query and candidate text | Fixed feature order, finite score and field evidence |
+| Policy | Ordered scores, conflicts and policy version | Suggested match, review or possible-new with reason codes |
+| Reviewer | Job row, expected revision, action and selected SKU | Append-only decision event plus current revision in one transaction |
+| Exporter | Pinned job and decisions | One row per currently confirmed offer, deterministic order |
+
+Keep the evaluator and app on the same matching functions. Separate ground-truth tables from inference records. Store model bundle metadata including train manifest hash, Git revision, package lock hash, seed, preprocessing version, ordered feature schema, encoder revision or disabled flag, thresholds and checksums. Refuse mismatched bundles at startup. Never silently drop dense features from a trained model. Switch to a separately validated sparse bundle if needed.
+
+## Proposed interface inventory
+
+These are design contracts for future work. No commands or routes exist yet.
+
+- CLI stages in dependency order — audit, prepare, train, evaluate-validation, freeze, index, serve, evaluate-test, benchmark and export. Every offline stage takes explicit config and output paths, writes a run manifest and exits nonzero on a failed invariant. Test scoring requires a frozen bundle and a recorded study ID.
+- POST /catalogs validates a complete snapshot. POST /jobs accepts an offer feed and idempotency key. Return 202 with job ID. Repeating the same key and payload returns the existing job. A changed payload under the same key returns 409. Invalid data returns 422 with row errors. Oversize input returns 413.
+- GET /jobs/{id} reports pending, running, failed or complete with counts. GET /jobs/{id}/review shows original fields, top three candidates, conflicts, reason codes and a catalog lookup for missed candidates. Allow confirm, reject-all and defer. Require a SKU from the pinned catalog for confirmation.
+- POST /jobs/{id}/decisions requires row key and revision. Stale writes return 409. Corrections append a new event. GET /jobs/{id}/export includes source, offer_id, sku_id, catalog version, bundle version, decision revision and UTC timestamp. Include only latest confirmations. GET /health and GET /ready support operations.
+- SQLite tables — catalogs, catalog_items, bundles, jobs, job_rows, candidates and decision_events. Enforce foreign keys, unique job idempotency keys, unique job/row pairs, unique job/row/SKU candidates and monotonic per-row decision revisions. Keep one writer. Store only references to large matrices.
+
+## Vertical slice and test fixtures
+
+Use fictional SKUs A128, A256 and CASE for two Aster X4 capacity variants and a protective cover. Add a second brand, a near-identical model suffix, an unrelated item, absent model, blank brand, decimal measurement, duplicate ID and a title starting with a spreadsheet formula character.
+
+First prove deterministic normalization, input rejection, conflict detection and export rules using controlled candidate scores. Then measure learned behavior separately. Do not hard-code fixture predictions. Verify an interrupted job resumes without duplicate rows. Confirm A256, revise to reject-all, and prove the next export removes the mapping while retaining both events. Submit a stale revision and verify no event is added.
+
+## Experiment order and stop conditions
+
+1. E00 exact title and E01 sparse logistic baseline. Save candidate misses separately from ranking misses. Check every metric on hand-counted synthetic examples.
+2. E02 dense-only retrieval, E03 union plus dense feature, E04 train-only mined negatives. For each record seed, candidate budget, threshold scan, validation results, exclusions, memory and timing. Hold all unrelated choices fixed. Compare at equal candidate budgets as a sensitivity check.
+3. Freeze the simplest model meeting PLAN section 7. If none meets gates, select the strongest documented research baseline with strong suggestions disabled where needed. Never lower gates retrospectively to claim success.
+4. Run the service parity and recovery tests before final scoring. Save reports/<study-id>/metrics.json, errors.md, load.json and release.md. Keep row-level errors private. Distinguish operational target misses from model misses. Report failed gates in the README and disable unsupported functionality.
+5. Prepare a three-minute demo showing a correct link, a near-duplicate conflict, an absent product, a correction and the resulting export. Include the baseline comparison, peak memory, limitations and a clean-machine reproduction path. Keep deployment local unless separately authorized.
+
+## End every session
+
+Update PROGRESS with evidence and a single next step. Update this handoff with current branch, commit, environment, active artifact IDs, last passing test, known failures and next command when those exist. Keep PLAN as decision authority and document any revisions. Do not report implementation, user impact or benchmark results without evidence.
+
+Current branch, commit, environment, artifact IDs and last passing test are unknown or absent. Next action after authorization is workspace inspection and P0.
+
+## Current resume point · 2026-12-27
+
+Branch `main` in [panuza1/CatalogLink](https://github.com/panuza1/CatalogLink). P0 passed. P1 passed locally and hosted CI is pending the first push. The planning documents at repository root are canonical. Windows directory creation under Documents failed, so the checkout is under the user profile.
+
+Use Python 3.11.9 with uv and the lockfile. `uv run --locked --no-sync pytest -q` passed 14 tests and Ruff passed. The [WDC audit](reports/data-audit.md) gives archive hashes and structural results. Private archive and replay manifests are under `var/`. No model bundle exists. The test split has been opened only by the structural audit.
+
+Next, verify the hosted CI check and start P2 with E00 exact title retrieval and E01 sparse retrieval plus logistic scoring as defined in [PLAN.md](PLAN.md).

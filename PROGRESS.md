@@ -1,0 +1,64 @@
+# CatalogLink | Progress
+
+[PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
+
+Updated 2026-12-27 · Plan revision 1 · Stage — P0 passed, P1 verified locally
+
+## Current state
+
+The repository copies of the three planning files are canonical. Phase 0 passed and Phase 1 passed its local checks. CI is configured for fictional data. Its hosted run is pending the first push.
+
+## Checkpoint ledger
+
+| Phase | State | Evidence required to close | Next action |
+|---|---|---|---|
+| Design | Complete | PLAN sections 1–10 and GPT Sol handoff | Preserve revision 1 |
+| P0 | Passed | [Environment](reports/environment.md), [WDC audit](reports/data-audit.md), private manifest | Complete |
+| P1 | Verified locally | Ruff, 14 synthetic tests and two byte-identical validation replays | Verify hosted CI |
+| P2 | Next | Validation baseline JSON, error slices, resource profile | Measure exact and sparse paths |
+| P3 | Waiting on P2 | Ablations, policy selection log, frozen bundle hash | Evaluate MiniLM and mining independently |
+| P4 | Waiting on P3 | UI walkthrough, parity report, recovery test | Build CLI-to-service workflow |
+| P5 | Waiting on P4 | Locked test results, load and failure reports | Verify freeze before opening test labels for scoring |
+| P6 | Waiting on P5 | Reproduction log, restore drill, model card, demo | Package only supported claims |
+| Supplier pilot | Outside v1 | Permission, sampling plan and adjudicated results | Keep export human-confirmed |
+
+## Evidence register
+
+- Confirmed by literature — WDC variants, published split sizes and sampled annotation noise. Primary links are in PLAN sections 2 and 4.
+- Confirmed by model card — 384-dimensional MiniLM output and Apache-2.0 checkpoint license.
+- Verified locally — archive access, exact filenames, groups, CPU, RAM, storage, NVIDIA driver and CPU smoke test. GPU execution, latency, quality and pilot impact remain unmeasured.
+- All numerical acceptance targets are provisional design decisions. Model quality and operational performance remain unmeasured.
+
+## Decision history
+
+| ID | Decision | Reason to revisit |
+|---|---|---|
+| D01 | English supplier-to-SKU matching with mandatory review | Real feed requirements or independently validated automation |
+| D02 | WDC 80% difficult, small, fully unseen test | Use restrictions or inconsistent split audit |
+| D03 | Sparse baseline plus optional frozen MiniLM | Paired validation evidence and measured memory |
+| D04 | Local single process, SQLite and exact search | Measured scale, latency or concurrent operator demand |
+| D05 | Keep official pair evaluation separate from derived replay | Replace replay assumptions when representative feed labels exist |
+
+## Maintenance
+
+After each work session append an entry with date, phase, author, commit or document revision, changes, exact commands, environment, dataset and bundle hashes, result paths, failed checks, blockers and the next executable step. Update the ledger and HANDOFF current state together. Preserve earlier results when a decision changes. Amend PLAN first for scope or gate changes, including rationale and whether test results were already seen.
+
+### Session 001 · 2026-12-27
+
+Planning only. Compared shopping relevance, generic linkage and exact product matching. Chose CatalogLink. Defined evaluation and delivery checkpoints. No experimental evidence yet. Next authorized implementation session starts at P0.
+
+### Session 002 · 2026-12-27 · Phase 0 started and blocked
+
+Development is authorized on `main` in [panuza1/CatalogLink](https://github.com/panuza1/CatalogLink). The GitHub connection confirmed the repository is public and empty, with no initial commit. The Windows process runner failed before executing Git in both the default shell and cmd.exe. The file writer also failed to create the project directory. All three approved source documents were retrieved and checked for balanced code fences and valid relative cross-links for the repository import. The import is pending.
+
+The official WDC table lists the 80% corner-case pairwise and multi-class archives at 21.5 MB and 2.4 MB respectively. Download and archive validation remain pending. The publisher makes the benchmark available for research download. A benchmark-specific redistribution grant was not located. Keep source data and derived artifacts out of the public repository. Common Crawl terms flag third-party rights in crawled material. [Official WDC downloads](https://webdatacommons.org/largescaleproductcorpus/wdc-products/index.html#downloads) · [Common Crawl terms](https://commoncrawl.org/terms-of-use)
+
+**Checkpoint status** — P0 open. No commit, push, local Python test, archive checksum, split audit or hardware probe. The ledger above records the original planning baseline. Next action is to clone on the restored Windows runner, import the Markdown, and complete the local P0 checks before the first push.
+
+### Session 003 · 2026-12-27 · P0 and P1
+
+Cloned the public repository on unborn `main` in a dedicated directory below the Windows user profile. Creating the directory under Documents still failed. Verified the Markdown import against the three source documents, preserving Markdown structure and replacing private Drive links with relative repository links.
+
+Both official WDC downloads ultimately returned HTTP 200. The structural audit passed without scoring the test split. The CPU probe's initial three-example fit predicted a single class with default regularization. The corrected probe exercises both classes and passed with the pinned environment. See the reports linked in the ledger.
+
+Implemented validated catalog and offer CSVs, separate text input, WDC adapters and reproducible validation replay. `uv run --locked --no-sync ruff check .` and `uv run --locked --no-sync pytest -q` passed. Running `python -m cataloglink.cli prepare --pair var/downloads/80pair.zip --output PATH` twice produced byte-identical manifests with SHA-256 `d1b5e5cd1ee8b20991d221ff7bbbe893d1b06348a7540a32743188fef1545362`. Each had 400 answerable and 100 absent queries. The release bundle and model remain pending. Next checkpoint is the P2 validation baseline once hosted CI is verified.

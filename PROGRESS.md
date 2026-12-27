@@ -21,6 +21,7 @@ The repository copies of the three planning files are canonical. P0 through P6 a
 | P5 | Completed for research | [Locked results and operational disposition](reports/wdc80-small-unseen-v1/release.md) | Complete |
 | P6 | Passed for research | [Offline reproduction and restore](reports/p6-reproduction.md), [runbook](reports/runbook.md), [model card](reports/model-card.md), [demo](reports/demo.md) | Complete |
 | P7.0 reproduce E03 and seal candidates | Recorded | See checkpoint entry below | Next run P7.1 blinded review. |
+| P7.1 blind review and lock development slices | Recorded | See checkpoint entry below | Next establish five train-only folds. |
 | Supplier pilot | Outside v1 | Permission, sampling plan and adjudicated results | Keep export human-confirmed |
 
 ## Evidence register
@@ -91,3 +92,9 @@ Shipped the application and research disposition in `b3ee7f3`. Hosted CI passed.
 Baseline 82dd3d5, Python 3.11 CPU with the existing dense environment. Ran `python -m cataloglink.evaluation.p7.seal` offline with one thread. Verified audited member hashes before decoding. E03 matched all P1 assignments, 399/231/336 retrieved/first/top-three and TP/FP/FN/TN 436/537/64/1463. Private `var/p7/seal.json` records lock, encoder, bundle and cache hashes. Candidate SHA-256 `634065d1adebfa09cd0d299590a02e0fd1c5f9c3c140bf3eec5588ab7b503dde` covers 0/20/40% absence, ordered by maximum channel similarity then SKU. Five synthetic checks passed.
 
 Next run P7.1 blinded review.
+
+### 2026-12-27 ? Codex ? P7.1 blind review and lock development slices
+
+From b5b9fe0 ran `python -m cataloglink.evaluation.p7.review`, tagged shuffled title panels privately before revealing scores and targets, then ran `review.reveal()` and `python -m cataloglink.evaluation.p7.slices`. Seed 42 drew 40/531 hard FP, 20/64 FN, 20/105 ranks 2?3, 20/63 deeper, 1/1 missing and 20/231 controls matched by brand availability and title length. 121 panels shared 256 offers and 116 unique anchor?reference pairs. Model/suffix tags appeared in 22/9/9/7/0/13 respectively (45 distinct errors), size/spec in 10/1/4/4/0/5 (19). Select model and quantity families. Among 40 ranking misses the code flag fired on 13 targets vs 5 winners, capacity on 4 vs 0. Same reviewer revisited eight dispute flags with brand and description evidence, four suspect positives including one repeated pair, two unresolved and two plausible negatives. All labels retained. Private var/p7 contains annotations, second pass, terms and gaps. Slices SHA-256 d5d2b466c1d77d41f4bcb194b709b377e0be0b0d1b47708ac4cc9d729a2d705d. Shared title terms plus explicit attributes approximate families, with 315/560 model and 152/285 quantity positive/negative pairs and 306/164 retrieval-nearest rivals. These overlapping slices are exploratory proxies.
+
+Next establish five train-only folds.

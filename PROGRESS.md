@@ -22,6 +22,7 @@ The repository copies of the three planning files are canonical. P0 through P6 a
 | P6 | Passed for research | [Offline reproduction and restore](reports/p6-reproduction.md), [runbook](reports/runbook.md), [model card](reports/model-card.md), [demo](reports/demo.md) | Complete |
 | P7.0 reproduce E03 and seal candidates | Recorded | See checkpoint entry below | Next run P7.1 blinded review. |
 | P7.1 blind review and lock development slices | Recorded | See checkpoint entry below | Next establish five train-only folds. |
+| P7.2 isolate training families | Recorded | See checkpoint entry below | Next P7.3, freeze feature selection on train folds. |
 | Supplier pilot | Outside v1 | Permission, sampling plan and adjudicated results | Keep export human-confirmed |
 
 ## Evidence register
@@ -98,3 +99,9 @@ Next run P7.1 blinded review.
 From b5b9fe0 ran `python -m cataloglink.evaluation.p7.review`, tagged shuffled title panels privately before revealing scores and targets, then ran `review.reveal()` and `python -m cataloglink.evaluation.p7.slices`. Seed 42 drew 40/531 hard FP, 20/64 FN, 20/105 ranks 2?3, 20/63 deeper, 1/1 missing and 20/231 controls matched by brand availability and title length. 121 panels shared 256 offers and 116 unique anchor?reference pairs. Model/suffix tags appeared in 22/9/9/7/0/13 respectively (45 distinct errors), size/spec in 10/1/4/4/0/5 (19). Select model and quantity families. Among 40 ranking misses the code flag fired on 13 targets vs 5 winners, capacity on 4 vs 0. Same reviewer revisited eight dispute flags with brand and description evidence, four suspect positives including one repeated pair, two unresolved and two plausible negatives. All labels retained. Private var/p7 contains annotations, second pass, terms and gaps. Slices SHA-256 d5d2b466c1d77d41f4bcb194b709b377e0be0b0d1b47708ac4cc9d729a2d705d. Shared title terms plus explicit attributes approximate families, with 315/560 model and 152/285 quantity positive/negative pairs and 306/164 retrieval-nearest rivals. These overlapping slices are exploratory proxies.
 
 Next establish five train-only folds.
+
+### 2026-12-27 ? Codex ? P7.2 isolate training families
+
+Five folds, 422 linked components. Each fit/held has 400/100 positives. Fit hard/easy, held hard/easy, excluded crossing negatives in fold order: 659/645 47/53 596, 654/637 61/34 614, 650/659 67/40 584, 655/629 62/40 614, 679/646 60/49 566. Zero entity or defined duplicate overlap. Six P7 tests pass. Run python -m cataloglink.evaluation.p7.folds. Manifest f38278a60874f1c13c2396a9e4b8ea77045a7841d5c18d0630c12759927192c6.
+
+Next P7.3, freeze feature selection on train folds.

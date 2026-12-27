@@ -2,13 +2,13 @@
 
 [PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
 
-Updated 2026-12-27 · Plan revision 2 · Stage — P7 exploratory evaluation complete
+Updated 2026-12-27 · Plan revision 3 · Stage — P8 planning only
 
 ## Current state
 
 The repository copies of the three planning files are canonical. P0 through P6 are complete for the human-reviewed research demo. The locked benchmark missed the ranking and strong-route gates. The release retains mandatory human confirmation and has strong suggestions disabled.
 
-P7.0 through P7.4 are complete offline. See [decisions](reports/p7.md). P7.5 is blocked pending genuinely independent evidence.
+P7.0 through P7.4 are complete offline. See [decisions](reports/p7.md). P7.5 is blocked pending genuinely independent evidence. [P8](PLAN.md#12-p8-independent-evaluation-and-data-quality) defines the confirmation protocol. No source or new result is approved.
 
 ## Checkpoint ledger
 
@@ -27,6 +27,9 @@ P7.0 through P7.4 are complete offline. See [decisions](reports/p7.md). P7.5 is 
 | P7.2 isolate training families | Recorded | See checkpoint entry below | Next P7.3, freeze feature selection on train folds. |
 | P7.3 compare logistic control and title evidence | Recorded | See checkpoint entry below | Next P7.4, test interactions and remaining ranking errors on the preselected MQ inputs against E03, MQ and simpler Q. |
 | P7.4 evaluate shallow boosting and pairwise ranking offline | Recorded | See checkpoint entry below | Stop at P7.5 pending an independently screened and adjudicated holdout under PLAN section 11.4. No WDC resplit qualifies. |
+| P8.0–1 | Proposed | Source rights and historical exclusion coverage | Verify feasibility before collection |
+| P8.2–3 | Blocked | Preregistration, power, dual review and signed reference labels | Await source clearance |
+| P8.4–5 | Blocked | Frozen Q parity, fictional rehearsal and external consumption registry | No holdout access |
 | Supplier pilot | Outside v1 | Permission, sampling plan and adjudicated results | Keep export human-confirmed |
 
 ## Evidence register
@@ -121,3 +124,9 @@ Next P7.4, test interactions and remaining ranking errors on the preselected MQ 
 On main after 6b28f12, Python 3.11.9 CPU. [Decisions and reproduction](reports/p7.md) and [aggregate measurements](reports/p7-metrics.md). All six configurations reproduced saved scores. Ruff and 55 tests passed. C cleared the validation pair screen vs E03 (F1 0.63520, gain CI 0.01426 to 0.07298), but its advantage over Q remains uncertain and top-three fell to 327/400. D placed 221/400 first. Correction to the earlier P7.3 assessment: Q gained 0.029129 F1, below 0.03. Q is the exploratory ranking lead at 242/400, gain CI 0.005 to 0.0525. Quantity passed, model discrimination failed. Q fictional load passed at 42.76 ms p95, 28.21 s batch and 0.538 GiB peak tree RSS. No promotion. E03 remains unchanged. Reprint private-run aggregates with python -m cataloglink.evaluation.p7.report --all.
 
 Stop at P7.5 pending an independently screened and adjudicated holdout under PLAN section 11.4. No WDC resplit qualifies.
+
+### 2026-12-27 · P8 planning audit
+
+Reviewed main at 8aa868d, P7 reports, the scoring and policy paths, replay assumptions and the directory-local qualification guard. Checked the [USDA terms](https://fdc.nal.usda.gov/api-guide/) and [ABO registry](https://registry.opendata.aws/amazon-berkeley-objects/). Both are catalog leads. Neither establishes independent query provenance or adjudicated truth. A protected historical overlap check and an independently verifiable Q scorer are outstanding. All P8 sample sizes and gates are prospective. No data collected, models run, tests executed or locked split opened for this revision.
+
+Next decision is P8.0 source feasibility with the rights owner and independent custodian. Keep the existing human-reviewed demo unchanged.

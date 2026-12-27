@@ -2,11 +2,11 @@
 
 [PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
 
-Revision 2 · P7 development handoff
+Revision 3 · P8 planning handoff
 
 ## Resume instruction
 
-Read PROGRESS.md for the closed study, then section 11 of [PLAN.md](PLAN.md) and this handoff. P7.0 through P7.4 are authorized for offline development. The P0–P6 instructions below are historical context.
+Read [PLAN section 12](PLAN.md#12-p8-independent-evaluation-and-data-quality), PROGRESS.md and the P8 resume point below. This revision covers planning only. All earlier build and test instructions are historical context.
 
 The goal is to take a supplier CSV through retrieval, supervised ranking, human adjudication and an auditable export on a 4 GB RTX 3050 machine with 32 GB RAM. A retailer should be able to see why the top candidate may be wrong. A reviewer must confirm every exported link.
 
@@ -69,10 +69,20 @@ Use Python 3.11.9 with uv and the lockfile. Ruff and 25 tests passed locally usi
 
 The [qualification report](reports/wdc80-small-unseen-v1/release.md) records the failed pair F1, top-1 and strong-route gates, passed CPU load checks and inconclusive CUDA parity. The [reproduction report](reports/p6-reproduction.md) records the offline image, local archive and restore drill. The current runnable entry point is `uv run --no-sync python scripts/demo.py --output var/demo-new` after a locked install.
 
-## P7 resume point
+## P8 resume point
 
-Keep v1 closed. Use only the two pinned development members. Preserve human confirmation and disabled strong suggestions.
+Planning baseline [8aa868d](https://github.com/panuza1/CatalogLink/commit/8aa868d) on main. P7.0–P7.4 are complete. [P7 decisions](reports/p7.md) and [metrics](reports/p7-metrics.md) remain exploratory. Q passed the development ranking and quantity screens. Its F1 gain was 0.029129 and model discrimination failed. C and D are outside P8. E03 remains deployed with strong suggestions disabled and human confirmation mandatory.
 
-On main after 6b28f12, Python 3.11.9 CPU. [Decisions and reproduction](reports/p7.md) and [aggregate measurements](reports/p7-metrics.md). All six configurations reproduced saved scores. Ruff and 55 tests passed. C cleared the validation pair screen vs E03 (F1 0.63520, gain CI 0.01426 to 0.07298), but its advantage over Q remains uncertain and top-three fell to 327/400. D placed 221/400 first. Correction to the earlier P7.3 assessment: Q gained 0.029129 F1, below 0.03. Q is the exploratory ranking lead at 242/400, gain CI 0.005 to 0.0525. Quantity passed, model discrimination failed. Q fictional load passed at 42.76 ms p95, 28.21 s batch and 0.538 GiB peak tree RSS. No promotion. E03 remains unchanged. Reprint private-run aggregates with python -m cataloglink.evaluation.p7.report --all.
+**Next authorized planning decision** is P8.0 in [PLAN section 12](PLAN.md#12-p8-independent-evaluation-and-data-quality). Name the rights owner, independent custodian, two reviewers and adjudicator. Review source terms and provenance before requesting records. USDA and Amazon Berkeley Objects are catalog leads only. Find an independently authored, authorized supplier side. No acquisition, outreach, annotation, implementation or evaluation is authorized by this handoff.
 
-Stop at P7.5 pending an independently screened and adjudicated holdout under PLAN section 11.4. No WDC resplit qualifies.
+Before committing collection effort, confirm that an existing protected historical exclusion index or equivalent attestation can cover the sealed study without reopening it. Verify Q artifact availability separately. P7 saved predictions and the benchmark refits Q. Never treat either as a frozen model. Missing rights, independence, artifact parity, reviewers or power means stop at feasibility.
+
+| Future checkpoint | Evidence required to advance |
+|---|---|
+| P8.0–1 | Signed rights register, source lineage, independent overlap audit and component quarantine |
+| P8.2 | Preregistered frame, reserve, power and decision rules before holdout labels. Minimum 4,000 answerable, 1,000 absent, 20,000 direct pairs and 500 family contests per variant type |
+| P8.3 | Blinded independent labels, adjudication, agreement audit and sealed truth |
+| P8.4 | Frozen E03 and Q, exact P7 cutoffs, private manifests and successful fictional rehearsal |
+| P8.5 | External consumption record before scoring, common candidate digest, one paired comparison and aggregate disposition |
+
+No P8 run command exists. Do not use the old qualification entry point, rerun P7 sweeps on new data, fit on holdout, tune thresholds or substitute WDC or synthetic examples. Keep P7.5 blocked until all independent confirmation prerequisites are met. See PROGRESS for historical tests and checkpoint outcomes.

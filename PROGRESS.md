@@ -2,11 +2,11 @@
 
 [PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
 
-Updated 2026-12-27 · Plan revision 1 · Stage — P3 passed
+Updated 2026-12-27 · Plan revision 1 · Stage — P5 research qualification complete
 
 ## Current state
 
-The repository copies of the three planning files are canonical. P0 through P3 passed their implementation checkpoints. A research bundle is frozen with strong suggestions disabled. Test scoring remains sealed.
+The repository copies of the three planning files are canonical. P0 through P4 passed. P5 completed the locked evaluation and synthetic load qualification. The quality gates support a human-reviewed research demo.
 
 ## Checkpoint ledger
 
@@ -17,9 +17,9 @@ The repository copies of the three planning files are canonical. P0 through P3 p
 | P1 | Passed | Ruff, 14 synthetic tests, two byte-identical validation replays and [hosted CI](https://github.com/panuza1/CatalogLink/actions/runs/52080159431) | Complete |
 | P2 | Passed | [Validation baseline](reports/p2-validation.md), reproducible aggregate JSON, private error slices | Complete |
 | P3 | Passed for research | [Ablations and policy freeze](reports/p3-ablation.md) | Complete |
-| P4 | In progress | UI walkthrough, parity report, recovery test | Build CLI-to-service workflow |
-| P5 | Waiting on P4 | Locked test results, load and failure reports | Verify freeze before opening test labels for scoring |
-| P6 | Waiting on P5 | Reproduction log, restore drill, model card, demo | Package only supported claims |
+| P4 | Passed | [Service walkthrough, parity and restart](reports/p4-service.md) | Complete |
+| P5 | Completed for research | [Locked results and operational disposition](reports/wdc80-small-unseen-v1/release.md) | Complete |
+| P6 | Verification in progress | [Runbook](reports/runbook.md), [model card](reports/model-card.md), [demo](reports/demo.md) and container reproduction | Verify the final CPU image |
 | Supplier pilot | Outside v1 | Permission, sampling plan and adjudicated results | Keep export human-confirmed |
 
 ## Evidence register
@@ -70,3 +70,13 @@ Implemented and measured E00 exact title and E01 sparse logistic on validation. 
 ### Session 005 · 2026-12-27 · P3
 
 Evaluated E02 through E05 on validation with the pinned CPU MiniLM checkpoint. After checking the additional gain from each component and resolving the lockfile attribution for the freeze, selected unmined E03 with both retrieval channels and disabled strong suggestions. Final bundle `40bdd27d636bd7bd32421a0d7759a2cfe27540b0570b72e0ab2b7772f89a67af` was frozen for `wdc80-small-unseen-v1`. The [ablation report](reports/p3-ablation.md) records the run and paired intervals. Ruff and 19 local tests passed. Windows denied access to pytest's default temp directory, so the passing run used a fresh `--basetemp var/pytest-…`. Next finish P4 and verify the CLI/service vertical slice before the locked study is opened.
+
+### Session 006 · 2026-12-27 · P4
+
+Verified the fictional local service and real frozen matching bundle before test scoring. CLI and service agreed on all five routes and 15 candidate positions. Scores differed by at most 0.000000196 across processes. The review and restart checks are in the [service report](reports/p4-service.md). Ruff and 23 local tests passed, including idempotent submission, stale revisions, resumable scoring and export corrections. Next run the single registered test and synthetic operational qualification.
+
+### Session 007 · 2026-12-27 · P5
+
+Ran `python -m cataloglink.cli evaluate-test --study-dir var/studies/wdc80-small-unseen-v1-locked --study-id wdc80-small-unseen-v1 --pair var/downloads/80pair.zip --weights var/models/all-MiniLM-L6-v2 --train-manifest var/manifests/wdc.json` once with Python 3.11.9 and Torch 2.16.0+cpu. Test pair F1 was 0.399, candidate recall was 400/400, and top-1 was 258/400. Strong suggestions stayed disabled. The frozen bundle SHA-256 is `40bdd27d636bd7bd32421a0d7759a2cfe27540b0570b72e0ab2b7772f89a67af`.
+
+Ran the `benchmark` stage against that hash using 10,000 fictional SKUs and 1,000 supplier rows, with run output at `var/acceptance/p5-load`. All four operational gates passed. Ruff and 25 tests passed, including read-only and concurrent-review checks. Missing dense weights prevented startup as intended. The CPU build could not exercise CUDA ranking parity. [Qualification disposition](reports/wdc80-small-unseen-v1/release.md)

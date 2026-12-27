@@ -2,7 +2,10 @@
 name = "cataloglink"
 version = "0.1.0"
 requires-python = ">=3.11,<3.12"
-dependencies = ["numpy>=2,<3", "scipy>=1.14,<2", "scikit-learn>=1.6,<2", "rapidfuzz>=3,<4", "psutil>=6,<9"]
+dependencies = [
+    "numpy>=2,<3", "scipy>=1.14,<2", "scikit-learn>=1.6,<2", "rapidfuzz>=3,<4",
+    "psutil>=6,<9", "fastapi>=0.119,<1", "uvicorn>=0.37,<1", "jinja2>=3.1,<4",
+]
 
 [project.optional-dependencies]
 dense = ["sentence-transformers>=5.1,<6", "torch>=2.6,<3", "transformers>=4.57,<5"]
@@ -16,7 +19,7 @@ url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
 [dependency-groups]
-dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1", "httpx>=0.28,<1"]
 
 [build-system]
 requires = ["hatchling>=1.27,<2"]

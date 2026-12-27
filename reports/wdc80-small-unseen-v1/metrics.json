@@ -1,0 +1,193 @@
+{
+  "bundle_sha256": "40bdd27d636bd7bd32421a0d7759a2cfe27540b0570b72e0ab2b7772f89a67af",
+  "experiment": "E03",
+  "pair": {
+    "average_precision": 0.4101811808744288,
+    "confusion": {
+      "fn": 67,
+      "fp": 1237,
+      "tn": 2763,
+      "tp": 433
+    },
+    "f1": 0.3990783410138249,
+    "hard_negative_false_positives": {
+      "count": 1235,
+      "total": 3000,
+      "value": 0.4116666666666667,
+      "wilson_95": [
+        0.3941800188575444,
+        0.4293792444172633
+      ]
+    },
+    "precision": {
+      "count": 433,
+      "total": 1670,
+      "value": 0.2592814371257485,
+      "wilson_95": [
+        0.23883222799454468,
+        0.28083554235303737
+      ]
+    },
+    "recall": {
+      "count": 433,
+      "total": 500,
+      "value": 0.866,
+      "wilson_95": [
+        0.8333339846536646,
+        0.8930849981284793
+      ]
+    },
+    "threshold": 0.18821465133464257
+  },
+  "policy": {
+    "high": null,
+    "low": 0.3,
+    "margin": 0.0
+  },
+  "quality_disposition": "research demo only",
+  "quality_gates": {
+    "absent_false_suggestions": "pass",
+    "answerable_possible_new": "pass",
+    "candidate_cap": "pass",
+    "candidate_recall": "pass",
+    "coverage": "fail",
+    "pair_f1": "fail",
+    "strong_suggestion_precision": "inconclusive",
+    "strong_suggestion_sample": "fail",
+    "top1": "fail"
+  },
+  "replay": {
+    "absent_false_suggestions": {
+      "count": 0,
+      "total": 100,
+      "value": 0.0,
+      "wilson_95": [
+        3.469446951953614e-18,
+        0.03699349820698568
+      ]
+    },
+    "answerable_possible_new": {
+      "count": 6,
+      "total": 400,
+      "value": 0.015,
+      "wilson_95": [
+        0.006892291919440893,
+        0.03233463358482672
+      ]
+    },
+    "candidate_recall": {
+      "count": 400,
+      "total": 400,
+      "value": 1.0,
+      "wilson_95": [
+        0.9904877056657034,
+        0.9999999999999999
+      ]
+    },
+    "candidates_examined": 16153,
+    "coverage": {
+      "count": 0,
+      "total": 500,
+      "value": 0.0,
+      "wilson_95": [
+        4.336808689942018e-19,
+        0.007624340461552241
+      ]
+    },
+    "empty_hits": 0,
+    "max_candidates": 39,
+    "mrr": 0.7684075337448502,
+    "ranking_misses": 142,
+    "retrieval_misses": 0,
+    "review": {
+      "count": 490,
+      "total": 500,
+      "value": 0.98,
+      "wilson_95": [
+        0.9635798167531208,
+        0.9891008164037892
+      ]
+    },
+    "routes": {
+      "possible_new": 10,
+      "review": 490
+    },
+    "suggestion_precision": {
+      "count": 0,
+      "total": 0,
+      "value": null,
+      "wilson_95": null
+    },
+    "top1": {
+      "count": 258,
+      "total": 400,
+      "value": 0.645,
+      "wilson_95": [
+        0.5969304612084719,
+        0.6903109734345821
+      ]
+    },
+    "top1_slices": {
+      "brand_present": {
+        "count": 95,
+        "total": 138,
+        "value": 0.6884057971014492,
+        "wilson_95": [
+          0.6069136068529343,
+          0.75969288769627
+        ]
+      },
+      "missing_brand": {
+        "count": 163,
+        "total": 262,
+        "value": 0.6221374045801527,
+        "wilson_95": [
+          0.5620621167682918,
+          0.6786828756941781
+        ]
+      },
+      "numeric_conflict": {
+        "count": 0,
+        "total": 0,
+        "value": null,
+        "wilson_95": null
+      },
+      "title_at_most_40_chars": {
+        "count": 91,
+        "total": 138,
+        "value": 0.6594202898550725,
+        "wilson_95": [
+          0.5769936671468141,
+          0.7332118282409743
+        ]
+      },
+      "title_over_40_chars": {
+        "count": 167,
+        "total": 262,
+        "value": 0.6374045801526718,
+        "wilson_95": [
+          0.577594588769712,
+          0.6932435277505666
+        ]
+      }
+    },
+    "top3": {
+      "count": 356,
+      "total": 400,
+      "value": 0.89,
+      "wilson_95": [
+        0.8555490895383555,
+        0.9170313208808931
+      ]
+    }
+  },
+  "replay_sha256": "7073f5ff5db62e54753dddecbd5eb22627df59a0957ff36f52b928721fe392d2",
+  "split": "locked test",
+  "study_id": "wdc80-small-unseen-v1",
+  "timing": {
+    "index_seconds": 0.04986070000450127,
+    "median_query_ms": 2.1656999888364226,
+    "p95_query_ms": 3.048799990210682
+  },
+  "variant": "80% corner cases / small development / 100% unseen test"
+}

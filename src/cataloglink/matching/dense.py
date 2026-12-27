@@ -1,5 +1,6 @@
 import hashlib
 from pathlib import Path
+from threading import Lock
 
 import numpy as np
 
@@ -37,8 +38,13 @@ class DenseEncoder:
         )
         self.model.max_seq_length = 128
         self.cache: dict[str, np.ndarray] = {}
+        self._lock = Lock()
 
     def encode(self, texts: list[str]) -> np.ndarray:
+        with self._lock:
+            return self._encode(texts)
+
+    def _encode(self, texts: list[str]) -> np.ndarray:
         if not texts:
             return np.empty((0, 384), dtype=np.float32)
         if len(self.cache) + len(texts) > 24_000:
@@ -56,4 +62,5 @@ class DenseEncoder:
         return np.stack([self.cache[key] for key in texts]).astype(np.float32, copy=False)
 
     def clear(self) -> None:
-        self.cache.clear()
+        with self._lock:
+            self.cache.clear()

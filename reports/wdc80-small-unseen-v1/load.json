@@ -1,0 +1,26 @@
+{
+  "batch_rows": 1000,
+  "batch_seconds": 26.407426199992187,
+  "bundle_sha256": "40bdd27d636bd7bd32421a0d7759a2cfe27540b0570b72e0ab2b7772f89a67af",
+  "catalog_rows": 10000,
+  "cold_model_seconds": 10.696087399992393,
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "export_sha256": "989a0195e6413abdf3c850122fffc0c8e12546072441c07bf6e57b11f09d8c08",
+  "gates": {
+    "batch_time": "pass",
+    "export_integrity": "pass",
+    "process_tree_ram": "pass",
+    "warm_scoring_p95": "pass"
+  },
+  "index_build_seconds": 100.2800133000128,
+  "memory_sampling_seconds": 0.15,
+  "peak_process_tree_gib": 0.5223846435546875,
+  "pinned_index_load_seconds": 0.23359330001403578,
+  "platform": "Windows-10-10.0.26300-SP0",
+  "scope": "fictional data performance and export only",
+  "sequential_queries": 500,
+  "threads": 1,
+  "warm_p50_ms": 28.750149984261952,
+  "warm_p95_ms": 49.61693500954424,
+  "warmups": 50
+}

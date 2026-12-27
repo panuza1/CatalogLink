@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 from rapidfuzz.fuzz import ratio
+from scipy.sparse import csr_matrix
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
@@ -160,20 +161,24 @@ class Matcher:
 
 class CatalogIndex:
     def __init__(
-        self, matcher: Matcher, items: Iterable[CatalogItem], *, encoder: DenseEncoder | None = None
+        self,
+        matcher: Matcher,
+        items: Iterable[CatalogItem],
+        *,
+        encoder: DenseEncoder | None = None,
+        sparse_matrix: csr_matrix | None = None,
+        dense_matrix: np.ndarray | None = None,
     ) -> None:
         self.matcher = matcher
         self.items = tuple(sorted(items, key=lambda item: item.sku_id))
         self.normalized = [normalize_product(item.text) for item in self.items]
         self.encoder = encoder
-        self.dense_matrix = (
-            encoder.encode([item.semantic for item in self.normalized]) if encoder else None
-        )
-        self.matrix = (
-            matcher.vectorizer.transform([item.lexical for item in self.normalized])
-            if self.items
-            else None
-        )
+        self.dense_matrix = dense_matrix
+        if dense_matrix is None and encoder:
+            self.dense_matrix = encoder.encode([item.semantic for item in self.normalized])
+        self.matrix = sparse_matrix
+        if sparse_matrix is None and self.items:
+            self.matrix = matcher.vectorizer.transform([item.lexical for item in self.normalized])
         self.exact: dict[str, list[int]] = defaultdict(list)
         for index, item in enumerate(self.normalized):
             self.exact[item.title].append(index)

@@ -1,0 +1,38 @@
+:root{font-family:"Segoe UI",system-ui,sans-serif;color:#192b24;background:#f3f7f4;line-height:1.5;--ink:#192b24;--muted:#4a6056;--line:#d7e2db;--green:#205743}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:var(--green)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d7823e;outline-offset:3px}
+.shell{max-width:1120px;margin:0 auto;padding:0 28px}
+.top{background:#183c31;border-bottom:4px solid #73ab92}
+.top a{display:inline-block;padding:16px 0;color:#fff;font-size:1.25rem;font-weight:700;text-decoration:none}
+main{padding-top:38px!important;padding-bottom:48px!important}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;letter-spacing:-.045em}
+h2{font-size:1.28rem;line-height:1.25}
+h3{font-size:1.05rem}
+.overview{margin-bottom:30px}
+.overview p,.meta,time{color:var(--muted)}
+.intake,.review-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.review-actions{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;overflow-wrap:anywhere}
+.jobs,.offer{margin:18px 0}
+form{display:grid;gap:10px;justify-items:start}
+label{font-weight:600}
+input{max-width:100%;padding:8px;border:1px solid #92a89c;border-radius:6px;color:var(--ink)}
+button,.button{display:inline-block;border:1px solid var(--green);background:var(--green);color:#fff;padding:8px 12px;border-radius:7px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.65;cursor:wait}
+.secondary{background:#fff;color:var(--green)}
+.jobs-list,.candidate-list,.lookup{list-style:none;padding:0;margin:0}
+.jobs-list li,.candidate-list li,.lookup li{display:flex;flex-wrap:wrap;align-items:start;gap:12px 16px;border-top:1px solid var(--line);padding:12px 0}
+.jobs-list time{margin-left:auto}
+.candidate-list li>div{flex:1 1 210px}
+.candidate-list p{margin-bottom:5px}
+.review-head,.pagination,.search,.button-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.review-head h1{margin-top:8px}
+.pagination{margin-top:16px;justify-content:flex-start}
+.button-row,.search{justify-content:flex-start}
+.conflict{color:#9a3c18;font-weight:700}
+#feedback{white-space:pre-line;padding:12px 16px;border:1px solid #a84d29;background:#fff1ea;display:block;margin-bottom:16px}
+#feedback[hidden]{display:none}
+@media(max-width:760px){.intake,.review-actions{grid-template-columns:minmax(0,1fr)}.shell{padding-left:16px;padding-right:16px}.jobs-list time{margin-left:0}}

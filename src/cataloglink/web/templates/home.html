@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block title %}CatalogLink{% endblock %}
+{% block body %}
+<section class="overview">
+  <h1>Supplier feed review</h1>
+  <p>Import a catalog and score offers. Review each mapping before export.</p>
+</section>
+<div class="intake">
+  <section class="panel">
+    <h2>Catalog</h2>
+    {% if active %}<p class="meta">Active version <code>{{ active.version[:12] }}</code></p>{% endif %}
+    <form data-upload="/catalogs">
+      <label for="catalog">Catalog CSV</label>
+      <input id="catalog" type="file" accept=".csv,text/csv" required>
+      <button>Import catalog</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Offers</h2>
+    <form data-upload="/jobs">
+      <label for="offers">Supplier CSV</label>
+      <input id="offers" type="file" accept=".csv,text/csv" required>
+      <button>Score offers</button>
+    </form>
+  </section>
+</div>
+<section class="panel jobs">
+  <h2>Recent jobs</h2>
+  {% if jobs %}
+  <ul class="jobs-list">{% for job in jobs %}
+    <li><a href="/jobs/{{ job.id }}/review">{{ job.id[:12] }}</a>
+      <span>{{ job.state }}</span><time>{{ job.submitted_at }}</time></li>
+  {% endfor %}</ul>
+  {% else %}<p>Jobs appear here after submission.</p>{% endif %}
+</section>
+{% endblock %}

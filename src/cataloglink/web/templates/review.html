@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+{% block title %}Review {{ job.id[:12] }} · CatalogLink{% endblock %}
+{% block body %}
+<div class="review-head" data-job="{{ job.id }}" data-state="{{ job.state }}" data-row-number="{{ row.row_number }}" data-row-pending="{{ 'yes' if row.route is none else 'no' }}">
+  <div><a href="/">Recent jobs</a>
+    <h1>Review offers</h1>
+    <p class="meta">Job {{ job.id[:12] }} · {{ job.processed }} of {{ job.rows }} scored · {{ job.state }}</p>
+  </div>
+  <a class="button secondary" href="/jobs/{{ job.id }}/export">Export confirmed mappings</a>
+</div>
+{% if job.state == "failed" %}<button data-retry="{{ job.id }}">Retry job</button>{% endif %}
+<nav class="pagination" aria-label="Offer navigation">
+  {% if row.row_number > 1 %}<a href="?row={{ row.row_number - 1 }}">Previous offer</a>{% endif %}
+  <span>Offer {{ row.row_number }} of {{ job.rows }}</span>
+  {% if row.row_number < job.rows %}<a href="?row={{ row.row_number + 1 }}">Next offer</a>{% endif %}
+</nav>
+<section class="panel offer">
+  <p class="meta">{{ row.source }} / {{ row.offer_id }}</p>
+  <h2>{{ row.title }}</h2>
+  {% if row.brand %}<p>{{ row.brand }}</p>{% endif %}
+  {% if row.description %}<p>{{ row.description }}</p>{% endif %}
+  {% if row.route %}
+    <p class="meta">{{ row.route.replace("_", " ").capitalize() }} · {{ row.reason.replace("_", " ") }}</p>
+  {% endif %}
+  {% if row.action %}<p>Current decision <strong>{{ row.action.replace("_", " ") }}</strong>{% if row.selected_sku %} · {{ row.selected_sku }}{% endif %}</p>{% endif %}
+</section>
+{% if row.route %}
+<div class="review-actions" data-decision="/jobs/{{ job.id }}/decisions" data-row="{{ row.row_number }}" data-revision="{{ row.revision }}">
+  <section class="panel">
+    <h2>Candidate SKUs</h2>
+    {% if row.candidates %}<ol class="candidate-list">
+    {% for candidate in row.candidates %}<li>
+      <div><p class="meta">{{ candidate.sku_id }} · score {{ "%.3f"|format(candidate.score) }}</p>
+        <h3>{{ candidate.title }}</h3>
+        <p>Brand {{ candidate.brand or "Unknown" }}{% if candidate.brand and row.brand and candidate.brand != row.brand %} · offer brand {{ row.brand }}{% endif %}</p>
+        {% if candidate.description %}<p>{{ candidate.description }}</p>{% endif %}
+        {% if candidate.conflicts %}<p class="conflict">Conflict · {{ candidate.conflicts|join(", ") }}</p>{% endif %}
+      </div>
+      <button data-action="confirm" data-sku="{{ candidate.sku_id }}">Confirm SKU</button>
+    </li>{% endfor %}</ol>
+    {% else %}<p>No candidates were retrieved.</p>{% endif %}
+    <div class="button-row">
+      <button class="secondary" data-action="reject_all">Reject all</button>
+      <button class="secondary" data-action="defer">Defer</button>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Find a SKU</h2>
+    <form method="get" action="/jobs/{{ job.id }}/review">
+      <input type="hidden" name="row" value="{{ row.row_number }}">
+      <label for="lookup">SKU or title</label>
+      <div class="search"><input id="lookup" name="q" value="{{ query }}" maxlength="512"><button>Search</button></div>
+    </form>
+    {% if query and not matches %}<p>No catalog entries found.</p>{% endif %}
+    {% if matches %}<ul class="lookup">
+    {% for item in matches %}<li><span>{{ item.sku_id }} · {{ item.title }}</span><button data-action="confirm" data-sku="{{ item.sku_id }}">Confirm SKU</button></li>{% endfor %}
+    </ul>{% endif %}
+  </section>
+</div>
+{% else %}<p>This offer is waiting for scoring.</p>{% endif %}
+{% endblock %}

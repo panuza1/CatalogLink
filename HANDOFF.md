@@ -65,8 +65,8 @@ Current branch, commit, environment, artifact IDs and last passing test are unkn
 
 ## Current resume point · 2026-12-27
 
-Branch `main` in [panuza1/CatalogLink](https://github.com/panuza1/CatalogLink). P0 through P3 passed their implementation checkpoints. The checkout is under the Windows user profile.
+Branch `main` in [panuza1/CatalogLink](https://github.com/panuza1/CatalogLink). P0 through P4 passed and P5 completed with a research-demo disposition. The checkout is under the Windows user profile.
 
-Use Python 3.11.9 with uv and the lockfile. Ruff and 19 tests passed locally using a fresh pytest temp directory under `var/`. The freeze code is `ba447ca`. The private E03 bundle is under `var/studies/wdc80-small-unseen-v1-locked/` with SHA-256 `40bdd27d636bd7bd32421a0d7759a2cfe27540b0570b72e0ab2b7772f89a67af`. Only the structural audit has accessed the test split.
+Use Python 3.11.9 with uv and the lockfile. Ruff and 25 tests passed locally using a fresh pytest temp directory under `var/`. The freeze code is `ba447ca`. The private E03 bundle is under `var/studies/wdc80-small-unseen-v1-locked/` with SHA-256 `40bdd27d636bd7bd32421a0d7759a2cfe27540b0570b72e0ab2b7772f89a67af`. The single locked test has run. Leave its outputs and thresholds intact. New confirmatory research requires a fresh holdout.
 
-Next, finish P4 catalog import, resumable jobs, review and audit export. Verify CLI/service parity and recovery using fictional fixtures before running the locked test. See the [P3 ablation report](reports/p3-ablation.md) for the freeze details.
+The [P4 checkpoint](reports/p4-service.md) records E03 CLI/service parity. The [qualification report](reports/wdc80-small-unseen-v1/release.md) records the failed pair F1, top-1 and strong-route gates and the passed CPU load checks. Next verify the final CPU image and complete P6 reproduction evidence.

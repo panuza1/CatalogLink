@@ -1,0 +1,1905 @@
+{
+  "archive_sha256": "b2044939cee5ea6f12148a2f3551508de3cb77660dfc91767c44daaf9d8a9c4a",
+  "elapsed_seconds": 104.28401899998426,
+  "eligible": [
+    "E01",
+    "E03"
+  ],
+  "encoder": {
+    "device": "cpu",
+    "file_hashes": {
+      "1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+      "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+      "config_sentence_transformers.json": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3",
+      "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+      "sentence_bert_config.json": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "token_cap": 128,
+    "torch": "2.16.0+cpu"
+  },
+  "experiments": {
+    "E01": {
+      "equal_candidate_budget": {
+        "absent_false_suggestions": {
+          "count": 0,
+          "total": 100,
+          "value": 0.0,
+          "wilson_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "answerable_possible_new": {
+          "count": 14,
+          "total": 400,
+          "value": 0.035,
+          "wilson_95": [
+            0.02096129419797776,
+            0.057885139532918004
+          ]
+        },
+        "candidate_recall": {
+          "count": 396,
+          "total": 400,
+          "value": 0.99,
+          "wilson_95": [
+            0.9745734353473804,
+            0.996104516205009
+          ]
+        },
+        "candidates_examined": 10000,
+        "coverage": {
+          "count": 1,
+          "total": 500,
+          "value": 0.002,
+          "wilson_95": [
+            0.00035313639455927456,
+            0.011240706705146758
+          ]
+        },
+        "empty_hits": 0,
+        "max_candidates": 20,
+        "mrr": 0.6866034357799066,
+        "ranking_misses": 182,
+        "retrieval_misses": 4,
+        "review": {
+          "count": 481,
+          "total": 500,
+          "value": 0.962,
+          "wilson_95": [
+            0.9414152274693561,
+            0.9755398819441696
+          ]
+        },
+        "routes": {
+          "possible_new": 18,
+          "review": 481,
+          "suggested": 1
+        },
+        "suggestion_precision": {
+          "count": 1,
+          "total": 1,
+          "value": 1.0,
+          "wilson_95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "top1": {
+          "count": 214,
+          "total": 400,
+          "value": 0.535,
+          "wilson_95": [
+            0.486020056782804,
+            0.5833140826137954
+          ]
+        },
+        "top1_slices": {
+          "brand_present": {
+            "count": 65,
+            "total": 129,
+            "value": 0.5038759689922481,
+            "wilson_95": [
+              0.4187404583124836,
+              0.5887873120754477
+            ]
+          },
+          "missing_brand": {
+            "count": 149,
+            "total": 271,
+            "value": 0.5498154981549815,
+            "wilson_95": [
+              0.4902970417840027,
+              0.6079414121808875
+            ]
+          },
+          "numeric_conflict": {
+            "count": 0,
+            "total": 0,
+            "value": null,
+            "wilson_95": null
+          },
+          "title_at_most_40_chars": {
+            "count": 63,
+            "total": 120,
+            "value": 0.525,
+            "wilson_95": [
+              0.43626995305824834,
+              0.6121790886208165
+            ]
+          },
+          "title_over_40_chars": {
+            "count": 151,
+            "total": 280,
+            "value": 0.5392857142857143,
+            "wilson_95": [
+              0.4807639458577837,
+              0.5967441112505953
+            ]
+          }
+        },
+        "top3": {
+          "count": 324,
+          "total": 400,
+          "value": 0.81,
+          "wilson_95": [
+            0.7686762283551013,
+            0.845426149157635
+          ]
+        }
+      },
+      "mining": null,
+      "mode": "sparse",
+      "pair": {
+        "average_precision": 0.5191420928041169,
+        "confusion": {
+          "fn": 103,
+          "fp": 521,
+          "tn": 1479,
+          "tp": 397
+        },
+        "f1": 0.5599435825105783,
+        "hard_negative_false_positives": {
+          "count": 517,
+          "total": 1000,
+          "value": 0.517,
+          "wilson_95": [
+            0.48602235996108767,
+            0.5478475302504034
+          ]
+        },
+        "precision": {
+          "count": 397,
+          "total": 918,
+          "value": 0.4324618736383442,
+          "wilson_95": [
+            0.4007611238896688,
+            0.4647255074464478
+          ]
+        },
+        "recall": {
+          "count": 397,
+          "total": 500,
+          "value": 0.794,
+          "wilson_95": [
+            0.7563735290819746,
+            0.8271433587266328
+          ]
+        },
+        "threshold": 0.18052816029928984
+      },
+      "paired_against_simple": {
+        "coverage": {
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0
+        },
+        "replicates": 2000,
+        "top1": {
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0
+        }
+      },
+      "policy": {
+        "high": 0.87,
+        "low": 0.25,
+        "margin": 0.3
+      },
+      "replay": {
+        "absent_false_suggestions": {
+          "count": 0,
+          "total": 100,
+          "value": 0.0,
+          "wilson_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "answerable_possible_new": {
+          "count": 14,
+          "total": 400,
+          "value": 0.035,
+          "wilson_95": [
+            0.02096129419797776,
+            0.057885139532918004
+          ]
+        },
+        "candidate_recall": {
+          "count": 396,
+          "total": 400,
+          "value": 0.99,
+          "wilson_95": [
+            0.9745734353473804,
+            0.996104516205009
+          ]
+        },
+        "candidates_examined": 10000,
+        "coverage": {
+          "count": 1,
+          "total": 500,
+          "value": 0.002,
+          "wilson_95": [
+            0.00035313639455927456,
+            0.011240706705146758
+          ]
+        },
+        "empty_hits": 0,
+        "max_candidates": 20,
+        "mrr": 0.6866034357799066,
+        "ranking_misses": 182,
+        "retrieval_misses": 4,
+        "review": {
+          "count": 481,
+          "total": 500,
+          "value": 0.962,
+          "wilson_95": [
+            0.9414152274693561,
+            0.9755398819441696
+          ]
+        },
+        "routes": {
+          "possible_new": 18,
+          "review": 481,
+          "suggested": 1
+        },
+        "suggestion_precision": {
+          "count": 1,
+          "total": 1,
+          "value": 1.0,
+          "wilson_95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "top1": {
+          "count": 214,
+          "total": 400,
+          "value": 0.535,
+          "wilson_95": [
+            0.486020056782804,
+            0.5833140826137954
+          ]
+        },
+        "top1_slices": {
+          "brand_present": {
+            "count": 65,
+            "total": 129,
+            "value": 0.5038759689922481,
+            "wilson_95": [
+              0.4187404583124836,
+              0.5887873120754477
+            ]
+          },
+          "missing_brand": {
+            "count": 149,
+            "total": 271,
+            "value": 0.5498154981549815,
+            "wilson_95": [
+              0.4902970417840027,
+              0.6079414121808875
+            ]
+          },
+          "numeric_conflict": {
+            "count": 0,
+            "total": 0,
+            "value": null,
+            "wilson_95": null
+          },
+          "title_at_most_40_chars": {
+            "count": 63,
+            "total": 120,
+            "value": 0.525,
+            "wilson_95": [
+              0.43626995305824834,
+              0.6121790886208165
+            ]
+          },
+          "title_over_40_chars": {
+            "count": 151,
+            "total": 280,
+            "value": 0.5392857142857143,
+            "wilson_95": [
+              0.4807639458577837,
+              0.5967441112505953
+            ]
+          }
+        },
+        "top3": {
+          "count": 324,
+          "total": 400,
+          "value": 0.81,
+          "wilson_95": [
+            0.7686762283551013,
+            0.845426149157635
+          ]
+        }
+      },
+      "scan": {
+        "absent": 100,
+        "answerable": 400,
+        "eligible_queries": 250,
+        "feasible_high_margin_combinations": 7
+      },
+      "timing": {
+        "index_seconds": 0.028437200002372265,
+        "median_query_ms": 1.0162999969907105,
+        "p95_query_ms": 1.352099992800504
+      }
+    },
+    "E02": {
+      "equal_candidate_budget": {
+        "absent_false_suggestions": {
+          "count": 0,
+          "total": 100,
+          "value": 0.0,
+          "wilson_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "answerable_possible_new": {
+          "count": 15,
+          "total": 400,
+          "value": 0.0375,
+          "wilson_95": [
+            0.022855029814710867,
+            0.060943842444513396
+          ]
+        },
+        "candidate_recall": {
+          "count": 396,
+          "total": 400,
+          "value": 0.99,
+          "wilson_95": [
+            0.9745734353473804,
+            0.996104516205009
+          ]
+        },
+        "candidates_examined": 10000,
+        "coverage": {
+          "count": 1,
+          "total": 500,
+          "value": 0.002,
+          "wilson_95": [
+            0.00035313639455927456,
+            0.011240706705146758
+          ]
+        },
+        "empty_hits": 0,
+        "max_candidates": 20,
+        "mrr": 0.7011114000378708,
+        "ranking_misses": 176,
+        "retrieval_misses": 4,
+        "review": {
+          "count": 479,
+          "total": 500,
+          "value": 0.958,
+          "wilson_95": [
+            0.9366484142456699,
+            0.9723676898915483
+          ]
+        },
+        "routes": {
+          "possible_new": 20,
+          "review": 479,
+          "suggested": 1
+        },
+        "suggestion_precision": {
+          "count": 1,
+          "total": 1,
+          "value": 1.0,
+          "wilson_95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "top1": {
+          "count": 220,
+          "total": 400,
+          "value": 0.55,
+          "wilson_95": [
+            0.5010009985806122,
+            0.5980477719859582
+          ]
+        },
+        "top1_slices": {
+          "brand_present": {
+            "count": 69,
+            "total": 129,
+            "value": 0.5348837209302325,
+            "wilson_95": [
+              0.4490502446726789,
+              0.6186996888187015
+            ]
+          },
+          "missing_brand": {
+            "count": 151,
+            "total": 271,
+            "value": 0.5571955719557196,
+            "wilson_95": [
+              0.49766655368102747,
+              0.6151257453156981
+            ]
+          },
+          "numeric_conflict": {
+            "count": 0,
+            "total": 1,
+            "value": 0.0,
+            "wilson_95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "title_at_most_40_chars": {
+            "count": 66,
+            "total": 120,
+            "value": 0.55,
+            "wilson_95": [
+              0.4608154341968757,
+              0.6360826491612539
+            ]
+          },
+          "title_over_40_chars": {
+            "count": 154,
+            "total": 280,
+            "value": 0.55,
+            "wilson_95": [
+              0.49144345057551747,
+              0.6072031675624197
+            ]
+          }
+        },
+        "top3": {
+          "count": 331,
+          "total": 400,
+          "value": 0.8275,
+          "wilson_95": [
+            0.7874046544953168,
+            0.8613647927157191
+          ]
+        }
+      },
+      "mining": null,
+      "mode": "dense",
+      "pair": {
+        "average_precision": 0.5191420928041169,
+        "confusion": {
+          "fn": 103,
+          "fp": 521,
+          "tn": 1479,
+          "tp": 397
+        },
+        "f1": 0.5599435825105783,
+        "hard_negative_false_positives": {
+          "count": 517,
+          "total": 1000,
+          "value": 0.517,
+          "wilson_95": [
+            0.48602235996108767,
+            0.5478475302504034
+          ]
+        },
+        "precision": {
+          "count": 397,
+          "total": 918,
+          "value": 0.4324618736383442,
+          "wilson_95": [
+            0.4007611238896688,
+            0.4647255074464478
+          ]
+        },
+        "recall": {
+          "count": 397,
+          "total": 500,
+          "value": 0.794,
+          "wilson_95": [
+            0.7563735290819746,
+            0.8271433587266328
+          ]
+        },
+        "threshold": 0.18052816029928984
+      },
+      "paired_against_E01": {
+        "coverage": {
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0
+        },
+        "replicates": 2000,
+        "top1": {
+          "bootstrap_95": [
+            0.0025,
+            0.03
+          ],
+          "delta": 0.015
+        }
+      },
+      "paired_against_simple": {
+        "coverage": {
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0
+        },
+        "replicates": 2000,
+        "top1": {
+          "bootstrap_95": [
+            0.0025,
+            0.03
+          ],
+          "delta": 0.015
+        }
+      },
+      "policy": {
+        "high": 0.87,
+        "low": 0.25,
+        "margin": 0.3
+      },
+      "replay": {
+        "absent_false_suggestions": {
+          "count": 0,
+          "total": 100,
+          "value": 0.0,
+          "wilson_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "answerable_possible_new": {
+          "count": 15,
+          "total": 400,
+          "value": 0.0375,
+          "wilson_95": [
+            0.022855029814710867,
+            0.060943842444513396
+          ]
+        },
+        "candidate_recall": {
+          "count": 396,
+          "total": 400,
+          "value": 0.99,
+          "wilson_95": [
+            0.9745734353473804,
+            0.996104516205009
+          ]
+        },
+        "candidates_examined": 10000,
+        "coverage": {
+          "count": 1,
+          "total": 500,
+          "value": 0.002,
+          "wilson_95": [
+            0.00035313639455927456,
+            0.011240706705146758
+          ]
+        },
+        "empty_hits": 0,
+        "max_candidates": 20,
+        "mrr": 0.7011114000378708,
+        "ranking_misses": 176,
+        "retrieval_misses": 4,
+        "review": {
+          "count": 479,
+          "total": 500,
+          "value": 0.958,
+          "wilson_95": [
+            0.9366484142456699,
+            0.9723676898915483
+          ]
+        },
+        "routes": {
+          "possible_new": 20,
+          "review": 479,
+          "suggested": 1
+        },
+        "suggestion_precision": {
+          "count": 1,
+          "total": 1,
+          "value": 1.0,
+          "wilson_95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "top1": {
+          "count": 220,
+          "total": 400,
+          "value": 0.55,
+          "wilson_95": [
+            0.5010009985806122,
+            0.5980477719859582
+          ]
+        },
+        "top1_slices": {
+          "brand_present": {
+            "count": 69,
+            "total": 129,
+            "value": 0.5348837209302325,
+            "wilson_95": [
+              0.4490502446726789,
+              0.6186996888187015
+            ]
+          },
+          "missing_brand": {
+            "count": 151,
+            "total": 271,
+            "value": 0.5571955719557196,
+            "wilson_95": [
+              0.49766655368102747,
+              0.6151257453156981
+            ]
+          },
+          "numeric_conflict": {
+            "count": 0,
+            "total": 1,
+            "value": 0.0,
+            "wilson_95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "title_at_most_40_chars": {
+            "count": 66,
+            "total": 120,
+            "value": 0.55,
+            "wilson_95": [
+              0.4608154341968757,
+              0.6360826491612539
+            ]
+          },
+          "title_over_40_chars": {
+            "count": 154,
+            "total": 280,
+            "value": 0.55,
+            "wilson_95": [
+              0.49144345057551747,
+              0.6072031675624197
+            ]
+          }
+        },
+        "top3": {
+          "count": 331,
+          "total": 400,
+          "value": 0.8275,
+          "wilson_95": [
+            0.7874046544953168,
+            0.8613647927157191
+          ]
+        }
+      },
+      "scan": {
+        "absent": 100,
+        "answerable": 400,
+        "eligible_queries": 247,
+        "feasible_high_margin_combinations": 7
+      },
+      "timing": {
+        "index_seconds": 8.372390200005611,
+        "median_query_ms": 22.16649998445064,
+        "p95_query_ms": 44.426800013752654
+      }
+    },
+    "E03": {
+      "equal_candidate_budget": {
+        "absent_false_suggestions": {
+          "count": 0,
+          "total": 100,
+          "value": 0.0,
+          "wilson_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "answerable_possible_new": {
+          "count": 15,
+          "total": 400,
+          "value": 0.0375,
+          "wilson_95": [
+            0.022855029814710867,
+            0.060943842444513396
+          ]
+        },
+        "candidate_recall": {
+          "count": 396,
+          "total": 400,
+          "value": 0.99,
+          "wilson_95": [
+            0.9745734353473804,
+            0.996104516205009
+          ]
+        },
+        "candidates_examined": 7178,
+        "coverage": {
+          "count": 0,
+          "total": 500,
+          "value": 0.0,
+          "wilson_95": [
+            4.336808689942018e-19,
+            0.007624340461552241
+          ]
+        },
+        "empty_hits": 0,
+        "max_candidates": 19,
+        "mrr": 0.7276835317460316,
+        "ranking_misses": 163,
+        "retrieval_misses": 4,
+        "review": {
+          "count": 483,
+          "total": 500,
+          "value": 0.966,
+          "wilson_95": [
+            0.9462286344983655,
+            0.9786654801914678
+          ]
+        },
+        "routes": {
+          "possible_new": 17,
+          "review": 483
+        },
+        "suggestion_precision": {
+          "count": 0,
+          "total": 0,
+          "value": null,
+          "wilson_95": null
+        },
+        "top1": {
+          "count": 233,
+          "total": 400,
+          "value": 0.5825,
+          "wilson_95": [
+            0.5336117391164401,
+            0.629818732318401
+          ]
+        },
+        "top1_slices": {
+          "brand_present": {
+            "count": 77,
+            "total": 129,
+            "value": 0.5968992248062015,
+            "wilson_95": [
+              0.510636145573879,
+              0.6775581141244003
+            ]
+          },
+          "missing_brand": {
+            "count": 156,
+            "total": 271,
+            "value": 0.5756457564575646,
+            "wilson_95": [
+              0.5161471403593433,
+              0.6330297712169713
+            ]
+          },
+          "numeric_conflict": {
+            "count": 0,
+            "total": 0,
+            "value": null,
+            "wilson_95": null
+          },
+          "title_at_most_40_chars": {
+            "count": 76,
+            "total": 120,
+            "value": 0.6333333333333333,
+            "wilson_95": [
+              0.5442242408550699,
+              0.7141706480999424
+            ]
+          },
+          "title_over_40_chars": {
+            "count": 157,
+            "total": 280,
+            "value": 0.5607142857142857,
+            "wilson_95": [
+              0.5021497013112644,
+              0.6176354778562307
+            ]
+          }
+        },
+        "top3": {
+          "count": 337,
+          "total": 400,
+          "value": 0.8425,
+          "wilson_95": [
+            0.8035652075632727,
+            0.8749188708177342
+          ]
+        }
+      },
+      "mining": null,
+      "mode": "union",
+      "pair": {
+        "average_precision": 0.5724985395430777,
+        "confusion": {
+          "fn": 64,
+          "fp": 537,
+          "tn": 1463,
+          "tp": 436
+        },
+        "f1": 0.5919891378139851,
+        "hard_negative_false_positives": {
+          "count": 531,
+          "total": 1000,
+          "value": 0.531,
+          "wilson_95": [
+            0.5000102483912816,
+            0.5617524925826141
+          ]
+        },
+        "precision": {
+          "count": 436,
+          "total": 973,
+          "value": 0.44809866392600206,
+          "wilson_95": [
+            0.41711653606456695,
+            0.4794889989606011
+          ]
+        },
+        "recall": {
+          "count": 436,
+          "total": 500,
+          "value": 0.872,
+          "wilson_95": [
+            0.8398543146918417,
+            0.8984731760047634
+          ]
+        },
+        "threshold": 0.18821465133464257
+      },
+      "paired_against_E01": {
+        "coverage": {
+          "bootstrap_95": [
+            -0.006,
+            0.0
+          ],
+          "delta": -0.002
+        },
+        "replicates": 2000,
+        "top1": {
+          "bootstrap_95": [
+            0.0025,
+            0.0825
+          ],
+          "delta": 0.0425
+        }
+      },
+      "paired_against_simple": {
+        "coverage": {
+          "bootstrap_95": [
+            -0.006,
+            0.0
+          ],
+          "delta": -0.002
+        },
+        "replicates": 2000,
+        "top1": {
+          "bootstrap_95": [
+            0.0025,
+            0.0825
+          ],
+          "delta": 0.0425
+        }
+      },
+      "policy": {
+        "high": null,
+        "low": 0.3,
+        "margin": 0.0
+      },
+      "replay": {
+        "absent_false_suggestions": {
+          "count": 0,
+          "total": 100,
+          "value": 0.0,
+          "wilson_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "answerable_possible_new": {
+          "count": 15,
+          "total": 400,
+          "value": 0.0375,
+          "wilson_95": [
+            0.022855029814710867,
+            0.060943842444513396
+          ]
+        },
+        "candidate_recall": {
+          "count": 399,
+          "total": 400,
+          "value": 0.9975,
+          "wilson_95": [
+            0.9859767149241766,
+            0.9995585522131983
+          ]
+        },
+        "candidates_examined": 15149,
+        "coverage": {
+          "count": 0,
+          "total": 500,
+          "value": 0.0,
+          "wilson_95": [
+            4.336808689942018e-19,
+            0.007624340461552241
+          ]
+        },
+        "empty_hits": 0,
+        "max_candidates": 39,
+        "mrr": 0.7224958217448006,
+        "ranking_misses": 168,
+        "retrieval_misses": 1,
+        "review": {
+          "count": 483,
+          "total": 500,
+          "value": 0.966,
+          "wilson_95": [
+            0.9462286344983655,
+            0.9786654801914678
+          ]
+        },
+        "routes": {
+          "possible_new": 17,
+          "review": 483
+        },
+        "suggestion_precision": {
+          "count": 0,
+          "total": 0,
+          "value": null,
+          "wilson_95": null
+        },
+        "top1": {
+          "count": 231,
+          "total": 400,
+          "value": 0.5775,
+          "wilson_95": [
+            0.5285810181257037,
+            0.6249445762524805
+          ]
+        },
+        "top1_slices": {
+          "brand_present": {
+            "count": 77,
+            "total": 129,
+            "value": 0.5968992248062015,
+            "wilson_95": [
+              0.510636145573879,
+              0.6775581141244003
+            ]
+          },
+          "missing_brand": {
+            "count": 154,
+            "total": 271,
+            "value": 0.5682656826568265,
+            "wilson_95": [
+              0.5087451221201321,
+              0.6258779444243469
+            ]
+          },
+          "numeric_conflict": {
+            "count": 0,
+            "total": 0,
+            "value": null,
+            "wilson_95": null
+          },
+          "title_at_most_40_chars": {
+            "count": 76,
+            "total": 120,
+            "value": 0.6333333333333333,
+            "wilson_95": [
+              0.5442242408550699,
+              0.7141706480999424
+            ]
+          },
+          "title_over_40_chars": {
+            "count": 155,
+            "total": 280,
+            "value": 0.5535714285714286,
+            "wilson_95": [
+              0.49500922042075785,
+              0.6106835847270318
+            ]
+          }
+        },
+        "top3": {
+          "count": 336,
+          "total": 400,
+          "value": 0.84,
+          "wilson_95": [
+            0.8008643954521164,
+            0.8726672444005619
+          ]
+        }
+      },
+      "scan": {
+        "absent": 100,
+        "answerable": 400,
+        "eligible_queries": 232,
+        "feasible_high_margin_combinations": 0
+      },
+      "timing": {
+        "index_seconds": 8.3283117999963,
+        "median_query_ms": 20.28609998524189,
+        "p95_query_ms": 37.023100012447685
+      }
+    },
+    "E04": {
+      "equal_candidate_budget": {
+        "absent_false_suggestions": {
+          "count": 0,
+          "total": 100,
+          "value": 0.0,
+          "wilson_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "answerable_possible_new": {
+          "count": 20,
+          "total": 400,
+          "value": 0.05,
+          "wilson_95": [
+            0.03259742983714726,
+            0.07596363506371961
+          ]
+        },
+        "candidate_recall": {
+          "count": 396,
+          "total": 400,
+          "value": 0.99,
+          "wilson_95": [
+            0.9745734353473804,
+            0.996104516205009
+          ]
+        },
+        "candidates_examined": 7178,
+        "coverage": {
+          "count": 0,
+          "total": 500,
+          "value": 0.0,
+          "wilson_95": [
+            4.336808689942018e-19,
+            0.007624340461552241
+          ]
+        },
+        "empty_hits": 0,
+        "max_candidates": 19,
+        "mrr": 0.7325623473748475,
+        "ranking_misses": 162,
+        "retrieval_misses": 4,
+        "review": {
+          "count": 472,
+          "total": 500,
+          "value": 0.944,
+          "wilson_95": [
+            0.920255206353293,
+            0.9609743793168485
+          ]
+        },
+        "routes": {
+          "possible_new": 28,
+          "review": 472
+        },
+        "suggestion_precision": {
+          "count": 0,
+          "total": 0,
+          "value": null,
+          "wilson_95": null
+        },
+        "top1": {
+          "count": 234,
+          "total": 400,
+          "value": 0.585,
+          "wilson_95": [
+            0.5361289851942794,
+            0.6322539247688901
+          ]
+        },
+        "top1_slices": {
+          "brand_present": {
+            "count": 77,
+            "total": 129,
+            "value": 0.5968992248062015,
+            "wilson_95": [
+              0.510636145573879,
+              0.6775581141244003
+            ]
+          },
+          "missing_brand": {
+            "count": 157,
+            "total": 271,
+            "value": 0.5793357933579336,
+            "wilson_95": [
+              0.519853071892434,
+              0.6366007621997983
+            ]
+          },
+          "numeric_conflict": {
+            "count": 0,
+            "total": 0,
+            "value": null,
+            "wilson_95": null
+          },
+          "title_at_most_40_chars": {
+            "count": 73,
+            "total": 120,
+            "value": 0.6083333333333333,
+            "wilson_95": [
+              0.5189378169992731,
+              0.6910080302766743
+            ]
+          },
+          "title_over_40_chars": {
+            "count": 161,
+            "total": 280,
+            "value": 0.575,
+            "wilson_95": [
+              0.5164666428325659,
+              0.6315032843743396
+            ]
+          }
+        },
+        "top3": {
+          "count": 349,
+          "total": 400,
+          "value": 0.8725,
+          "wilson_95": [
+            0.836234529877535,
+            0.9016788108434143
+          ]
+        }
+      },
+      "mining": {
+        "new_pairs": 2000,
+        "suspected_variants": 0
+      },
+      "mode": "union",
+      "pair": {
+        "average_precision": 0.4939143635639936,
+        "confusion": {
+          "fn": 75,
+          "fp": 589,
+          "tn": 1411,
+          "tp": 425
+        },
+        "f1": 0.5614266842800528,
+        "hard_negative_false_positives": {
+          "count": 586,
+          "total": 1000,
+          "value": 0.586,
+          "wilson_95": [
+            0.5551996791811112,
+            0.6161421183593733
+          ]
+        },
+        "precision": {
+          "count": 425,
+          "total": 1014,
+          "value": 0.41913214990138065,
+          "wilson_95": [
+            0.38912328904645965,
+            0.44975142117607736
+          ]
+        },
+        "recall": {
+          "count": 425,
+          "total": 500,
+          "value": 0.85,
+          "wilson_95": [
+            0.8160389193683016,
+            0.8786240423086119
+          ]
+        },
+        "threshold": 0.06659776473934494
+      },
+      "paired_against_E01": {
+        "coverage": {
+          "bootstrap_95": [
+            -0.006,
+            0.0
+          ],
+          "delta": -0.002
+        },
+        "replicates": 2000,
+        "top1": {
+          "bootstrap_95": [
+            0.0175,
+            0.0825
+          ],
+          "delta": 0.05
+        }
+      },
+      "paired_against_simple": {
+        "coverage": {
+          "bootstrap_95": [
+            -0.006,
+            0.0
+          ],
+          "delta": -0.002
+        },
+        "replicates": 2000,
+        "top1": {
+          "bootstrap_95": [
+            0.0175,
+            0.0825
+          ],
+          "delta": 0.05
+        }
+      },
+      "paired_against_unmined_union": {
+        "coverage": {
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0
+        },
+        "replicates": 2000,
+        "top1": {
+          "bootstrap_95": [
+            -0.0275,
+            0.0425
+          ],
+          "delta": 0.0075
+        }
+      },
+      "policy": {
+        "high": null,
+        "low": 0.15,
+        "margin": 0.0
+      },
+      "replay": {
+        "absent_false_suggestions": {
+          "count": 0,
+          "total": 100,
+          "value": 0.0,
+          "wilson_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "answerable_possible_new": {
+          "count": 20,
+          "total": 400,
+          "value": 0.05,
+          "wilson_95": [
+            0.03259742983714726,
+            0.07596363506371961
+          ]
+        },
+        "candidate_recall": {
+          "count": 399,
+          "total": 400,
+          "value": 0.9975,
+          "wilson_95": [
+            0.9859767149241766,
+            0.9995585522131983
+          ]
+        },
+        "candidates_examined": 15149,
+        "coverage": {
+          "count": 0,
+          "total": 500,
+          "value": 0.0,
+          "wilson_95": [
+            4.336808689942018e-19,
+            0.007624340461552241
+          ]
+        },
+        "empty_hits": 0,
+        "max_candidates": 39,
+        "mrr": 0.7319147102897102,
+        "ranking_misses": 165,
+        "retrieval_misses": 1,
+        "review": {
+          "count": 472,
+          "total": 500,
+          "value": 0.944,
+          "wilson_95": [
+            0.920255206353293,
+            0.9609743793168485
+          ]
+        },
+        "routes": {
+          "possible_new": 28,
+          "review": 472
+        },
+        "suggestion_precision": {
+          "count": 0,
+          "total": 0,
+          "value": null,
+          "wilson_95": null
+        },
+        "top1": {
+          "count": 234,
+          "total": 400,
+          "value": 0.585,
+          "wilson_95": [
+            0.5361289851942794,
+            0.6322539247688901
+          ]
+        },
+        "top1_slices": {
+          "brand_present": {
+            "count": 77,
+            "total": 129,
+            "value": 0.5968992248062015,
+            "wilson_95": [
+              0.510636145573879,
+              0.6775581141244003
+            ]
+          },
+          "missing_brand": {
+            "count": 157,
+            "total": 271,
+            "value": 0.5793357933579336,
+            "wilson_95": [
+              0.519853071892434,
+              0.6366007621997983
+            ]
+          },
+          "numeric_conflict": {
+            "count": 0,
+            "total": 0,
+            "value": null,
+            "wilson_95": null
+          },
+          "title_at_most_40_chars": {
+            "count": 73,
+            "total": 120,
+            "value": 0.6083333333333333,
+            "wilson_95": [
+              0.5189378169992731,
+              0.6910080302766743
+            ]
+          },
+          "title_over_40_chars": {
+            "count": 161,
+            "total": 280,
+            "value": 0.575,
+            "wilson_95": [
+              0.5164666428325659,
+              0.6315032843743396
+            ]
+          }
+        },
+        "top3": {
+          "count": 347,
+          "total": 400,
+          "value": 0.8675,
+          "wilson_95": [
+            0.8307536803033191,
+            0.897254783360973
+          ]
+        }
+      },
+      "scan": {
+        "absent": 100,
+        "answerable": 400,
+        "eligible_queries": 240,
+        "feasible_high_margin_combinations": 0
+      },
+      "timing": {
+        "index_seconds": 8.300241499993717,
+        "median_query_ms": 20.681200025137514,
+        "p95_query_ms": 37.28940000291914
+      }
+    },
+    "E05": {
+      "equal_candidate_budget": {
+        "absent_false_suggestions": {
+          "count": 0,
+          "total": 100,
+          "value": 0.0,
+          "wilson_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "answerable_possible_new": {
+          "count": 14,
+          "total": 400,
+          "value": 0.035,
+          "wilson_95": [
+            0.02096129419797776,
+            0.057885139532918004
+          ]
+        },
+        "candidate_recall": {
+          "count": 396,
+          "total": 400,
+          "value": 0.99,
+          "wilson_95": [
+            0.9745734353473804,
+            0.996104516205009
+          ]
+        },
+        "candidates_examined": 10000,
+        "coverage": {
+          "count": 0,
+          "total": 500,
+          "value": 0.0,
+          "wilson_95": [
+            4.336808689942018e-19,
+            0.007624340461552241
+          ]
+        },
+        "empty_hits": 0,
+        "max_candidates": 20,
+        "mrr": 0.7060025609602815,
+        "ranking_misses": 174,
+        "retrieval_misses": 4,
+        "review": {
+          "count": 480,
+          "total": 500,
+          "value": 0.96,
+          "wilson_95": [
+            0.9390264041651492,
+            0.9739592026102227
+          ]
+        },
+        "routes": {
+          "possible_new": 20,
+          "review": 480
+        },
+        "suggestion_precision": {
+          "count": 0,
+          "total": 0,
+          "value": null,
+          "wilson_95": null
+        },
+        "top1": {
+          "count": 222,
+          "total": 400,
+          "value": 0.555,
+          "wilson_95": [
+            0.506004433664882,
+            0.6029492139583456
+          ]
+        },
+        "top1_slices": {
+          "brand_present": {
+            "count": 72,
+            "total": 129,
+            "value": 0.5581395348837209,
+            "wilson_95": [
+              0.471992402458324,
+              0.6409241533606435
+            ]
+          },
+          "missing_brand": {
+            "count": 150,
+            "total": 271,
+            "value": 0.5535055350553506,
+            "wilson_95": [
+              0.4939801831541001,
+              0.6115351933267078
+            ]
+          },
+          "numeric_conflict": {
+            "count": 0,
+            "total": 0,
+            "value": null,
+            "wilson_95": null
+          },
+          "title_at_most_40_chars": {
+            "count": 69,
+            "total": 120,
+            "value": 0.575,
+            "wilson_95": [
+              0.4855775172299302,
+              0.6597696078072643
+            ]
+          },
+          "title_over_40_chars": {
+            "count": 153,
+            "total": 280,
+            "value": 0.5464285714285714,
+            "wilson_95": [
+              0.48788065219283755,
+              0.6037197789352468
+            ]
+          }
+        },
+        "top3": {
+          "count": 333,
+          "total": 400,
+          "value": 0.8325,
+          "wilson_95": [
+            0.7927798983351753,
+            0.8658944259325176
+          ]
+        }
+      },
+      "mining": {
+        "new_pairs": 2000,
+        "suspected_variants": 0
+      },
+      "mode": "sparse",
+      "pair": {
+        "average_precision": 0.47878023973903217,
+        "confusion": {
+          "fn": 45,
+          "fp": 687,
+          "tn": 1313,
+          "tp": 455
+        },
+        "f1": 0.5542021924482339,
+        "hard_negative_false_positives": {
+          "count": 679,
+          "total": 1000,
+          "value": 0.679,
+          "wilson_95": [
+            0.6494265062245327,
+            0.7072035142376386
+          ]
+        },
+        "precision": {
+          "count": 455,
+          "total": 1142,
+          "value": 0.39842381786339753,
+          "wilson_95": [
+            0.3704155252791851,
+            0.4271131832397268
+          ]
+        },
+        "recall": {
+          "count": 455,
+          "total": 500,
+          "value": 0.91,
+          "wilson_95": [
+            0.8816905887106666,
+            0.9320574521108606
+          ]
+        },
+        "threshold": 0.04705310890834612
+      },
+      "paired_against_E01": {
+        "coverage": {
+          "bootstrap_95": [
+            -0.006,
+            0.0
+          ],
+          "delta": -0.002
+        },
+        "replicates": 2000,
+        "top1": {
+          "bootstrap_95": [
+            -0.0075,
+            0.05
+          ],
+          "delta": 0.02
+        }
+      },
+      "paired_against_simple": {
+        "coverage": {
+          "bootstrap_95": [
+            -0.006,
+            0.0
+          ],
+          "delta": -0.002
+        },
+        "replicates": 2000,
+        "top1": {
+          "bootstrap_95": [
+            -0.0075,
+            0.05
+          ],
+          "delta": 0.02
+        }
+      },
+      "policy": {
+        "high": null,
+        "low": 0.1,
+        "margin": 0.0
+      },
+      "replay": {
+        "absent_false_suggestions": {
+          "count": 0,
+          "total": 100,
+          "value": 0.0,
+          "wilson_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "answerable_possible_new": {
+          "count": 14,
+          "total": 400,
+          "value": 0.035,
+          "wilson_95": [
+            0.02096129419797776,
+            0.057885139532918004
+          ]
+        },
+        "candidate_recall": {
+          "count": 396,
+          "total": 400,
+          "value": 0.99,
+          "wilson_95": [
+            0.9745734353473804,
+            0.996104516205009
+          ]
+        },
+        "candidates_examined": 10000,
+        "coverage": {
+          "count": 0,
+          "total": 500,
+          "value": 0.0,
+          "wilson_95": [
+            4.336808689942018e-19,
+            0.007624340461552241
+          ]
+        },
+        "empty_hits": 0,
+        "max_candidates": 20,
+        "mrr": 0.7060025609602815,
+        "ranking_misses": 174,
+        "retrieval_misses": 4,
+        "review": {
+          "count": 480,
+          "total": 500,
+          "value": 0.96,
+          "wilson_95": [
+            0.9390264041651492,
+            0.9739592026102227
+          ]
+        },
+        "routes": {
+          "possible_new": 20,
+          "review": 480
+        },
+        "suggestion_precision": {
+          "count": 0,
+          "total": 0,
+          "value": null,
+          "wilson_95": null
+        },
+        "top1": {
+          "count": 222,
+          "total": 400,
+          "value": 0.555,
+          "wilson_95": [
+            0.506004433664882,
+            0.6029492139583456
+          ]
+        },
+        "top1_slices": {
+          "brand_present": {
+            "count": 72,
+            "total": 129,
+            "value": 0.5581395348837209,
+            "wilson_95": [
+              0.471992402458324,
+              0.6409241533606435
+            ]
+          },
+          "missing_brand": {
+            "count": 150,
+            "total": 271,
+            "value": 0.5535055350553506,
+            "wilson_95": [
+              0.4939801831541001,
+              0.6115351933267078
+            ]
+          },
+          "numeric_conflict": {
+            "count": 0,
+            "total": 0,
+            "value": null,
+            "wilson_95": null
+          },
+          "title_at_most_40_chars": {
+            "count": 69,
+            "total": 120,
+            "value": 0.575,
+            "wilson_95": [
+              0.4855775172299302,
+              0.6597696078072643
+            ]
+          },
+          "title_over_40_chars": {
+            "count": 153,
+            "total": 280,
+            "value": 0.5464285714285714,
+            "wilson_95": [
+              0.48788065219283755,
+              0.6037197789352468
+            ]
+          }
+        },
+        "top3": {
+          "count": 333,
+          "total": 400,
+          "value": 0.8325,
+          "wilson_95": [
+            0.7927798983351753,
+            0.8658944259325176
+          ]
+        }
+      },
+      "scan": {
+        "absent": 100,
+        "answerable": 400,
+        "eligible_queries": 244,
+        "feasible_high_margin_combinations": 0
+      },
+      "timing": {
+        "index_seconds": 0.02905559999635443,
+        "median_query_ms": 1.0268999903928488,
+        "p95_query_ms": 1.3488999975379556
+      }
+    }
+  },
+  "final_rss_mib": 580.16796875,
+  "frozen_policy": {
+    "high": null,
+    "low": 0.3,
+    "margin": 0.0
+  },
+  "qualified": [],
+  "replay_sha256": "d1b5e5cd1ee8b20991d221ff7bbbe893d1b06348a7540a32743188fef1545362",
+  "seed": 42,
+  "selected": "E03",
+  "selected_policy_metrics": {
+    "absent_false_suggestions": {
+      "count": 0,
+      "total": 100,
+      "value": 0.0,
+      "wilson_95": [
+        3.469446951953614e-18,
+        0.03699349820698568
+      ]
+    },
+    "answerable_possible_new": {
+      "count": 15,
+      "total": 400,
+      "value": 0.0375,
+      "wilson_95": [
+        0.022855029814710867,
+        0.060943842444513396
+      ]
+    },
+    "candidate_recall": {
+      "count": 399,
+      "total": 400,
+      "value": 0.9975,
+      "wilson_95": [
+        0.9859767149241766,
+        0.9995585522131983
+      ]
+    },
+    "candidates_examined": 15149,
+    "coverage": {
+      "count": 0,
+      "total": 500,
+      "value": 0.0,
+      "wilson_95": [
+        4.336808689942018e-19,
+        0.007624340461552241
+      ]
+    },
+    "empty_hits": 0,
+    "max_candidates": 39,
+    "mrr": 0.7224958217448006,
+    "ranking_misses": 168,
+    "retrieval_misses": 1,
+    "review": {
+      "count": 483,
+      "total": 500,
+      "value": 0.966,
+      "wilson_95": [
+        0.9462286344983655,
+        0.9786654801914678
+      ]
+    },
+    "routes": {
+      "possible_new": 17,
+      "review": 483
+    },
+    "suggestion_precision": {
+      "count": 0,
+      "total": 0,
+      "value": null,
+      "wilson_95": null
+    },
+    "top1": {
+      "count": 231,
+      "total": 400,
+      "value": 0.5775,
+      "wilson_95": [
+        0.5285810181257037,
+        0.6249445762524805
+      ]
+    },
+    "top1_slices": {
+      "brand_present": {
+        "count": 77,
+        "total": 129,
+        "value": 0.5968992248062015,
+        "wilson_95": [
+          0.510636145573879,
+          0.6775581141244003
+        ]
+      },
+      "missing_brand": {
+        "count": 154,
+        "total": 271,
+        "value": 0.5682656826568265,
+        "wilson_95": [
+          0.5087451221201321,
+          0.6258779444243469
+        ]
+      },
+      "numeric_conflict": {
+        "count": 0,
+        "total": 0,
+        "value": null,
+        "wilson_95": null
+      },
+      "title_at_most_40_chars": {
+        "count": 76,
+        "total": 120,
+        "value": 0.6333333333333333,
+        "wilson_95": [
+          0.5442242408550699,
+          0.7141706480999424
+        ]
+      },
+      "title_over_40_chars": {
+        "count": 155,
+        "total": 280,
+        "value": 0.5535714285714286,
+        "wilson_95": [
+          0.49500922042075785,
+          0.6106835847270318
+        ]
+      }
+    },
+    "top3": {
+      "count": 336,
+      "total": 400,
+      "value": 0.84,
+      "wilson_95": [
+        0.8008643954521164,
+        0.8726672444005619
+      ]
+    }
+  },
+  "simpler_reference": "E01",
+  "split": "validation",
+  "threads": 1
+}

@@ -65,8 +65,8 @@ Current branch, commit, environment, artifact IDs and last passing test are unkn
 
 ## Current resume point · 2026-12-27
 
-Branch `main` in [panuza1/CatalogLink](https://github.com/panuza1/CatalogLink). P0, P1 and P2 passed their implementation checkpoints. Hosted CI passed at `877ed1c`. The planning documents at repository root are canonical. The checkout is under the user profile.
+Branch `main` in [panuza1/CatalogLink](https://github.com/panuza1/CatalogLink). P0 through P3 passed their implementation checkpoints. The checkout is under the Windows user profile.
 
-Use Python 3.11.9 with uv and the lockfile. `uv run --locked --no-sync pytest -q` passed 18 tests and Ruff passed. The [WDC audit](reports/data-audit.md) gives archive hashes and structural results. Private archive and replay manifests are under `var/`. No frozen model bundle exists. Only the structural audit has accessed the test split.
+Use Python 3.11.9 with uv and the lockfile. Ruff and 19 tests passed locally using a fresh pytest temp directory under `var/`. The freeze code is `ba447ca`. The private E03 bundle is under `var/studies/wdc80-small-unseen-v1-locked/` with SHA-256 `40bdd27d636bd7bd32421a0d7759a2cfe27540b0570b72e0ab2b7772f89a67af`. Only the structural audit has accessed the test split.
 
-Next, run the P3 MiniLM and train-only negative-mining comparisons with the seed-42 validation replay. Use the [P2 validation report](reports/p2-validation.md) as the baseline. Keep test scoring sealed until the freeze and service checkpoints are done.
+Next, finish P4 catalog import, resumable jobs, review and audit export. Verify CLI/service parity and recovery using fictional fixtures before running the locked test. See the [P3 ablation report](reports/p3-ablation.md) for the freeze details.

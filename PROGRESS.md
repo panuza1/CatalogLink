@@ -2,11 +2,11 @@
 
 [PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
 
-Updated 2026-12-27 · Plan revision 1 · Stage — P2 passed
+Updated 2026-12-27 · Plan revision 1 · Stage — P3 passed
 
 ## Current state
 
-The repository copies of the three planning files are canonical. P0, P1 and P2 passed their implementation checkpoints. Sparse validation retrieves most true SKUs, with substantial ranking and policy misses. Test scoring remains sealed.
+The repository copies of the three planning files are canonical. P0 through P3 passed their implementation checkpoints. A research bundle is frozen with strong suggestions disabled. Test scoring remains sealed.
 
 ## Checkpoint ledger
 
@@ -16,8 +16,8 @@ The repository copies of the three planning files are canonical. P0, P1 and P2 p
 | P0 | Passed | [Environment](reports/environment.md), [WDC audit](reports/data-audit.md), private manifest | Complete |
 | P1 | Passed | Ruff, 14 synthetic tests, two byte-identical validation replays and [hosted CI](https://github.com/panuza1/CatalogLink/actions/runs/52080159431) | Complete |
 | P2 | Passed | [Validation baseline](reports/p2-validation.md), reproducible aggregate JSON, private error slices | Complete |
-| P3 | In progress | Ablations, policy selection log, frozen bundle hash | Evaluate MiniLM and mining independently |
-| P4 | Waiting on P3 | UI walkthrough, parity report, recovery test | Build CLI-to-service workflow |
+| P3 | Passed for research | [Ablations and policy freeze](reports/p3-ablation.md) | Complete |
+| P4 | In progress | UI walkthrough, parity report, recovery test | Build CLI-to-service workflow |
 | P5 | Waiting on P4 | Locked test results, load and failure reports | Verify freeze before opening test labels for scoring |
 | P6 | Waiting on P5 | Reproduction log, restore drill, model card, demo | Package only supported claims |
 | Supplier pilot | Outside v1 | Permission, sampling plan and adjudicated results | Keep export human-confirmed |
@@ -66,3 +66,7 @@ Implemented validated catalog and offer CSVs, separate text input, WDC adapters 
 ### Session 004 · 2026-12-27 · P2
 
 Implemented and measured E00 exact title and E01 sparse logistic on validation. Ruff and 18 tests passed. A clean uv environment reproduced the aggregate results and private samples. The [baseline report](reports/p2-validation.md) has the exact command, timings and metrics. The sparse scorer reached 0.5599 pair F1, 99% candidate recall and 53.5% top-1. One correct strong suggestion is insufficient for the proposed release gates. Next run the P3 challengers before freezing a policy.
+
+### Session 005 · 2026-12-27 · P3
+
+Evaluated E02 through E05 on validation with the pinned CPU MiniLM checkpoint. After checking the additional gain from each component and resolving the lockfile attribution for the freeze, selected unmined E03 with both retrieval channels and disabled strong suggestions. Final bundle `40bdd27d636bd7bd32421a0d7759a2cfe27540b0570b72e0ab2b7772f89a67af` was frozen for `wdc80-small-unseen-v1`. The [ablation report](reports/p3-ablation.md) records the run and paired intervals. Ruff and 19 local tests passed. Windows denied access to pytest's default temp directory, so the passing run used a fresh `--basetemp var/pytest-…`. Next finish P4 and verify the CLI/service vertical slice before the locked study is opened.

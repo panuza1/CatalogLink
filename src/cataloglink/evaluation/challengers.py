@@ -154,17 +154,23 @@ def challengers(archive: Path, weights: Path) -> Selection:
     def coverage(name: str) -> float:
         return evidence[name]["replay"]["coverage"]["value"]
 
-    simple = (
-        "E05"
-        if score("E05") - score("E01") >= 0.02 or (coverage("E05") - coverage("E01") >= 0.05)
-        else "E01"
+    def improvement(reference: str, name: str) -> bool:
+        delta = _paired(runs[reference], runs[name], policies[reference], policies[name])
+        return any(
+            delta[metric]["delta"] >= minimum and delta[metric]["bootstrap_95"][0] > 0
+            for metric, minimum in (("top1", 0.02), ("coverage", 0.05))
+        )
+
+    simple = "E05" if improvement("E01", "E05") else "E01"
+    eligible = [simple]
+    if evidence["E03"]["timing"]["p95_query_ms"] <= 500 and improvement(simple, "E03"):
+        eligible.append("E03")
+    dense_reference = eligible[-1]
+    if evidence["E04"]["timing"]["p95_query_ms"] <= 500 and improvement(dense_reference, "E04"):
+        eligible.append("E04")
+    evidence["E04"]["paired_against_unmined_union"] = _paired(
+        runs["E03"], runs["E04"], policies["E03"], policies["E04"]
     )
-    eligible = [simple] + [
-        name
-        for name in ("E03", "E04")
-        if evidence[name]["timing"]["p95_query_ms"] <= 500
-        and (score(name) - score(simple) >= 0.02 or coverage(name) - coverage(simple) >= 0.05)
-    ]
     for name in settings:
         evidence[name]["paired_against_simple"] = _paired(
             runs[simple], runs[name], policies[simple], policies[name]

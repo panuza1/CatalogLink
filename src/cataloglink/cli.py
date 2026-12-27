@@ -74,9 +74,10 @@ def main() -> None:
             train_manifest = json.loads(args.train_manifest.read_bytes())
             if train_manifest["archives"]["pair"]["sha256"] != archive_hash:
                 raise ValueError("archive differs from the structural audit")
+            lock_hash = sha256(args.lockfile)
+            revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
             args.output.mkdir(parents=True, exist_ok=False)
             selected = run_challengers(args.pair, args.weights)
-            revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
             report = (json.dumps(selected.report, indent=2, sort_keys=True) + "\n").encode()
             bundle_path = args.output / "bundle.json"
             version = write_bundle(
@@ -91,7 +92,7 @@ def main() -> None:
                     "seed": 42,
                     "archive_sha256": archive_hash,
                     "train_manifest_sha256": sha256(args.train_manifest),
-                    "lock_sha256": sha256(args.lockfile),
+                    "lock_sha256": lock_hash,
                     "validation_sha256": hashlib.sha256(report).hexdigest(),
                     "experiment": selected.report["selected"],
                 },

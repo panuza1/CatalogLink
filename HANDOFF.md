@@ -2,11 +2,11 @@
 
 [PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
 
-Revision 2 · P7 planning handoff
+Revision 2 · P7 development handoff
 
 ## Resume instruction
 
-Read PROGRESS.md for the closed study, then section 11 of [PLAN.md](PLAN.md) and this handoff. P7 is a proposal only. Await implementation authorization. The P0–P6 instructions below are historical context.
+Read PROGRESS.md for the closed study, then section 11 of [PLAN.md](PLAN.md) and this handoff. P7.0 through P7.4 are authorized for offline development. The P0–P6 instructions below are historical context.
 
 The goal is to take a supplier CSV through retrieval, supervised ranking, human adjudication and an auditable export on a 4 GB RTX 3050 machine with 32 GB RAM. A retailer should be able to see why the top candidate may be wrong. A reviewer must confirm every exported link.
 
@@ -71,11 +71,8 @@ The [qualification report](reports/wdc80-small-unseen-v1/release.md) records the
 
 ## P7 resume point
 
-Audited `main` at `ca58a97`. No P7 training, threshold selection, implementation or new test scoring has occurred. Keep `wdc80-small-unseen-v1` closed, strong suggestions disabled and every mapping human-confirmed. The prior test aggregates informed this plan. Do not invoke `evaluate-test`, reopen test examples, overwrite the study or create a second run directory for that holdout.
+Keep v1 closed. Use only the two pinned development members. Preserve human confirmation and disabled strong suggestions.
 
-**First authorized checkpoint** — reproduce E03 on validation only. Start with `read_development`, `build_replay`, the verified frozen bundle and `evaluate_replay`. The existing `evaluate-validation` command runs E00/E01. Confirm validation assignment SHA-256 `d1b5e5cd1ee8b20991d221ff7bbbe893d1b06348a7540a32743188fef1545362`, 399 candidate hits, 231 first positions and 336 top-three hits out of 400 answerable queries. Reconcile pair counts against [E03 evidence](reports/p3-ablation.json). Stop on unexplained drift.
+Baseline 82dd3d5, Python 3.11 CPU with the existing dense environment. Ran `python -m cataloglink.evaluation.p7.seal` offline with one thread. Verified audited member hashes before decoding. E03 matched all P1 assignments, 399/231/336 retrieved/first/top-three and TP/FP/FN/TN 436/537/64/1463. Private `var/p7/seal.json` records lock, encoder, bundle and cache hashes. Candidate SHA-256 `634065d1adebfa09cd0d299590a02e0fd1c5f9c3c140bf3eec5588ab7b503dde` covers 0/20/40% absence, ordered by maximum channel similarity then SKU. Five synthetic checks passed.
 
-1. Save a private development manifest and fixed candidate sets. Verify the development-only access guard and entity-disjoint training folds before fitting. Keep per-row examples and learned artifacts under ignored `var/`.
-2. Complete the blinded P7.1 review and lock the variant slices. Record error counts, ambiguous labels, extraction coverage and false conflicts. Select at most two supported feature families.
-3. Run A–D in section 11 order with the stated stop conditions. Compare each head to E03 and the simpler incumbent. Report pair, variant and ranking decisions separately with uncertainty, resource use and failure cases. Preserve existing service behavior during research.
-4. Update PROGRESS and this handoff at future execution checkpoints. Publish aggregate evidence only. If an eligible independent holdout is unavailable, record exploratory results and stop before confirmation. Any later one-shot comparison requires the P7.5 protocol and a new study ID.
+Next run P7.1 blinded review.

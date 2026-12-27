@@ -20,14 +20,15 @@ The repository copies of the three planning files are canonical. P0 through P6 a
 | P4 | Passed | [Service walkthrough, parity and restart](reports/p4-service.md) | Complete |
 | P5 | Completed for research | [Locked results and operational disposition](reports/wdc80-small-unseen-v1/release.md) | Complete |
 | P6 | Passed for research | [Offline reproduction and restore](reports/p6-reproduction.md), [runbook](reports/runbook.md), [model card](reports/model-card.md), [demo](reports/demo.md) | Complete |
+| P7.0 reproduce E03 and seal candidates | Recorded | See checkpoint entry below | Next run P7.1 blinded review. |
 | Supplier pilot | Outside v1 | Permission, sampling plan and adjudicated results | Keep export human-confirmed |
 
 ## Evidence register
 
 - Confirmed by literature — WDC variants, published split sizes and sampled annotation noise. Primary links are in PLAN sections 2 and 4.
 - Confirmed by model card — 384-dimensional MiniLM output and Apache-2.0 checkpoint license.
-- Verified locally — archive access, exact filenames, groups, CPU, RAM, storage, NVIDIA driver and CPU smoke test. GPU execution, latency, quality and pilot impact remain unmeasured.
-- All numerical acceptance targets are provisional design decisions. Model quality and operational performance remain unmeasured.
+- Verified locally — archive access, exact filenames, groups, CPU, RAM, storage, NVIDIA driver and CPU smoke test. GPU execution and pilot impact remain unmeasured.
+- All numerical acceptance targets are provisional design decisions. See P5 for the closed study measurements.
 
 ## Decision history
 
@@ -84,3 +85,9 @@ Ran the `benchmark` stage against that hash using 10,000 fictional SKUs and 1,00
 ### Session 008 · 2026-12-27 · P6 · Codex
 
 Shipped the application and research disposition in `b3ee7f3`. Hosted CI passed. Verified the fictional workflow in a new locked native environment and a network-disabled CPU container. Verified backup, restore and rollback for the fictional workflow and verified a separate restore using the frozen E03 model. The first offline image run completed, but the installed CLI differed from the committed source. Rebuilt and checked installed hashes against the checkout before exporting the final local image archive. Exact commands, image digest, archive checksum and row counts are in the [reproduction report](reports/p6-reproduction.md). The [demo](reports/demo.md) and [runbook](reports/runbook.md) use fictional fixtures. The locked study is closed.
+
+### 2026-12-27 ? Codex ? P7.0 reproduce E03 and seal candidates
+
+Baseline 82dd3d5, Python 3.11 CPU with the existing dense environment. Ran `python -m cataloglink.evaluation.p7.seal` offline with one thread. Verified audited member hashes before decoding. E03 matched all P1 assignments, 399/231/336 retrieved/first/top-three and TP/FP/FN/TN 436/537/64/1463. Private `var/p7/seal.json` records lock, encoder, bundle and cache hashes. Candidate SHA-256 `634065d1adebfa09cd0d299590a02e0fd1c5f9c3c140bf3eec5588ab7b503dde` covers 0/20/40% absence, ordered by maximum channel similarity then SKU. Five synthetic checks passed.
+
+Next run P7.1 blinded review.

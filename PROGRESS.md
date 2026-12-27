@@ -2,9 +2,11 @@
 
 [PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
 
-Updated 2026-12-27 · Plan revision 4 · Stage — P8 feasibility NO-GO
+Updated 2026-12-27 · Plan revision 4 · Stage — v1 research portfolio complete
 
 ## Current state
+
+**V1 is finalized for local demonstration.** Start with the [README](README.md), [case study](reports/case-study.md) and [fictional review walkthrough](reports/demo.md). P8 remains NO-GO before annotation. Earlier checkpoint next steps describe the state at the time.
 
 The repository copies of the three planning files are canonical. P0 through P6 are complete for the human-reviewed research demo. The locked benchmark missed the ranking and strong-route gates. The release retains mandatory human confirmation and has strong suggestions disabled.
 
@@ -32,6 +34,7 @@ P7.0 through P7.4 are complete offline. See [decisions](reports/p7.md). P7.5 is 
 | P8.2 | Assessed, NO-GO | [Power and labor sensitivity](reports/p8-feasibility.md) | No powered, staffed frame approved |
 | P8.3 | Stopped | Dual review and signed reference labels | No annotation |
 | P8.4–5 | Blocked | Frozen Q parity, fictional rehearsal and external consumption registry | No holdout access |
+| v1 portfolio | Complete | Native CPU demo, review screenshot, architecture, case study and synthetic checks | Maintain the closed research boundary |
 | Supplier pilot | Outside v1 | Permission, sampling plan and adjudicated results | Keep export human-confirmed |
 
 ## Evidence register
@@ -140,3 +143,11 @@ Pushed the reviewed plan as 74b2943 after baseline 8aa868d. [Feasibility evidenc
 Two identical runs of `python scripts/p8_feasibility.py` simulated 50,000 invented studies per scenario. Moderate 4,000/500 power was 80.48% for top-1 and 70.63%/70.51% for quantity/model rival wins. These are planning sensitivities only. At the floor, two reviewers and an adjudicator would need an estimated 1,268–2,537 person-hours under the stated assumptions. No staffing or preregistration is approved.
 
 **NO-GO for P8.3.** Next step is an owner and custodian feasibility decision on rights and historical coverage, with no collection or model changes.
+
+### 2026-12-27 · v1 portfolio documentation
+
+Reviewed the checkout at `1779843` against the published aggregate reports, code and fixtures. Documented the architecture, locked E03 quality shortfall, exploratory P7 comparisons and P8 stop decision. The screenshot uses only fictional data. No dataset acquisition, research model fitting, locked split access or new qualification took place. The original E03 bundle digest remained unchanged.
+
+A fresh Python 3.11.9 environment synced from the local uv 0.14.0 cache with the lockfile. The scripted loopback demo scored five offers, recorded four decision events, exported only `0004` → `B250` and verified rollback and restore. A separate fictional UI workspace passed health, readiness, browser rendering, backup and restore checks. Ruff passed. All 55 tests passed with a dedicated temp directory after Windows denied access to pytest's default location. The [quick start](README.md#verify-the-checkout) documents the workaround. Existing Docker and E03 load results remain historical.
+
+No follow-on execution is scheduled. Preserve mandatory confirmation, disabled strong suggestions and the P8 NO-GO.

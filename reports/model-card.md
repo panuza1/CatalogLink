@@ -1,5 +1,7 @@
 # CatalogLink E03 model card
 
+**Frozen research reference.** This card describes E03. The [public walkthrough](demo.md) uses a separate sparse scorer built from fictional examples. Its scores cannot reproduce E03 quality metrics.
+
 ## Intended use
 
 CatalogLink supports a local reviewer onboarding English supplier offers to a versioned catalog. The research model ranks up to 40 candidates and displays three. Reviewers can search the pinned catalog, reject all candidates or defer. Every exported mapping requires a current confirmation.
@@ -11,6 +13,10 @@ The character word-boundary TF-IDF vocabulary was fitted on the 1,000 unique tra
 ## Evaluation
 
 Validation selected the E03 union without mined negatives. On the locked fully unseen split, candidate recall was 100%, top-1 was 64.5%, top-three recall was 89%, and direct-pair F1 was 0.399. The strong route is disabled. The possible-new cutoff is 0.30 and the separately frozen binary pair threshold is 0.1882146513. [Validation ablation](p3-ablation.md) · [Locked results and disposition](wdc80-small-unseen-v1/release.md)
+
+## Follow-up evidence
+
+[P7](p7.md) compared six configurations on development data. Quantity features improved ranking and shallow boosting improved pair F1 on validation. Neither superseded E03. [P8](p8-feasibility.md) stopped before independent annotation. The original test remains closed.
 
 ## Limitations
 

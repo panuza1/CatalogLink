@@ -20,6 +20,8 @@ E03 is frozen for the research study. No model qualified for the strong route, w
 - Frozen bundle SHA-256 `40bdd27d636bd7bd32421a0d7759a2cfe27540b0570b72e0ab2b7772f89a67af`
 - Private location `var/studies/wdc80-small-unseen-v1-locked/`
 
+Historical freeze command only. The study is closed and the original bundle remains frozen.
+
 ```powershell
 uv run --no-sync python -m cataloglink.cli freeze --pair var/downloads/80pair.zip --weights var/models/all-MiniLM-L6-v2 --train-manifest var/manifests/wdc.json --lockfile var/manifests/p3-uv.lock --study-id wdc80-small-unseen-v1 --output var/studies/wdc80-small-unseen-v1-reproduction
 ```

@@ -14,11 +14,13 @@ Variant and archive hashes are recorded in the [data audit](data-audit.md). The 
 | Strong suggestions | 0 | 1 |
 | Warm scoring p95 over 400 indexed items | 0.06 ms | 1.52 ms |
 
-The exact pair threshold selected by validation F1 marks all pairs positive because no individual exact-title score above zero identified a true pair. The sparse suggested route had one correct suggestion, so its measured 100% precision is based on one event. The sparse scorer fit in 0.53 seconds and the study process measured 146.3 MiB RSS at the end. The load qualification still needs the 10,000-item synthetic run and process-tree peak RAM.
+The exact pair threshold selected by validation F1 marks all pairs positive because no individual exact-title score above zero identified a true pair. The sparse suggested route had one correct suggestion, so its measured 100% precision is based on one event. The sparse scorer fit in 0.53 seconds and the study process measured 146.3 MiB RSS at the end. The later [E03 load check](wdc80-small-unseen-v1/release.md) measured 10,000-item synthetic performance and process-tree peak RAM separately.
 
 Reviewed the stored 20-row samples for each experiment. All sampled exact-title errors were retrieval misses. The first 20 sparse errors were ranking misses, including one top candidate flagged for a model-code conflict. The full sparse count includes four retrieval misses. Original record identifiers and error rows stay in the private run directory.
 
 [Aggregate JSON](p2-validation.json) includes policy sweeps, Wilson intervals, error slices and 0%/40% absence sensitivity. A clean locked venv reproduced all recorded metrics, policy settings, replay checksums and private samples. Timing and RSS were measured separately from the equality check.
+
+Historical development command, outside the public demo.
 
 ```powershell
 uv run --locked --no-sync python -m cataloglink.cli evaluate-validation --pair var/downloads/80pair.zip --output var/runs/p2-reproduced.json --private-errors var/runs/p2-reproduced-errors.json

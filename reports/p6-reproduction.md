@@ -18,6 +18,8 @@ A private frozen E03 workspace restored one catalog, five SKU rows, one complete
 
 The verified CPU image `cataloglink:cpu-local` has image ID `sha256:c48e9fe90af30ff2564671cead07e8269ebc4cd69f1bff529420b3be593ce65d`. The local archive `var/release/cataloglink-cpu.tar` is 368,951,296 bytes with SHA-256 `352150ebea469293b0f7a40827dfd5c5802c326537bdf3ac45a70e8f716d9a00`. Its saved manifest and non-root configuration were verified. The image contains the source package and fictional demo fixtures. It uses the default CPU installation profile.
 
+The following commands require the original private image archive. For a fresh checkout, [build the image from source](runbook.md#optional-docker-demo) instead.
+
 ```sh
 docker load -i var/release/cataloglink-cpu.tar
 docker run --rm --network none --entrypoint python cataloglink:cpu-local scripts/demo.py --output /demo/run

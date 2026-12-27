@@ -2,12 +2,16 @@
 
 ## Install and run the fictional workflow
 
-Use Python 3.11 and uv from the checkout. The Docker image and the native demo use the application with fictional fixtures. The demo captures a confirmation, an absent offer, a later correction, an export, a backup and restore, and a catalog-and-bundle rollback.
+Use Python 3.11 and [uv](https://docs.astral.sh/uv/getting-started/installation/) from the repository root. The first sync needs network access or cached packages. Each demo run needs a new output path. Keep the generated files under ignored `var/`. The Docker image and the native demo use the application with fictional fixtures. The demo captures a confirmation, an absent offer, a later correction, an export, a backup and restore, and a catalog-and-bundle rollback.
 
 ```powershell
 uv sync --locked --python 3.11
 uv run --no-sync python scripts/demo.py --output var/demo-first
 ```
+
+Check `var/demo-first/report.json` for five scored offers, four decision events, one current export row, successful rollback and one verified restored export. `confirmed.csv` should contain only `0004` mapped to `B250`. UTC timestamps change between runs, so compare checksums only within a restore drill.
+
+### Optional Docker demo
 
 Build and run the CPU image from a local Docker engine. Its demo runs with networking disabled after the initial image build.
 
@@ -18,23 +22,27 @@ docker run --rm --network none --entrypoint python cataloglink:cpu scripts/demo.
 
 ## Open the review UI
 
+After the locked install, use a separate fictional workspace. In PowerShell run the following from the checkout. For a fresh review session, choose an unused directory in place of `var/ui` throughout.
+
 ```powershell
 $sum = uv run --no-sync python -m cataloglink.cli demo-bundle --output var/ui/demo.json
 uv run --no-sync python -m cataloglink.cli serve --root var/ui/workspace --bundle var/ui/demo.json --bundle-sha $sum
 ```
 
+On macOS or Linux, use this shell equivalent instead.
+
+```sh
+sum=$(uv run --no-sync python -m cataloglink.cli demo-bundle --output var/ui/demo.json)
+uv run --no-sync python -m cataloglink.cli serve --root var/ui/workspace --bundle var/ui/demo.json --bundle-sha "$sum"
+```
+
 Open <http://127.0.0.1:8765>. Upload `tests/fixtures/catalog.csv` and then `tests/fixtures/offers.csv`. The page includes catalog search, review controls and CSV export. Keep one service process per workspace and use the CLI when the service is stopped.
 
-For local research reproduction, install the `dense` extra with the locked CPU Torch packages and place the approved MiniLM files and the official WDC archives under `var/`. Start the server with the validated private bundle, its SHA-256, `--weights var/models/all-MiniLM-L6-v2` and the matching `--validation-report` to enable route drift checks. The CLI has the `audit`, `prepare`, `evaluate-validation`, `freeze`, `evaluate-test` and `benchmark` commands. The [data](data-audit.md), [baseline](p2-validation.md) and [freeze](p3-ablation.md) reports give the input paths, provenance and commands. The test stage is once per locked study. The published [qualification report](wdc80-small-unseen-v1/release.md) is the evidence for the completed study.
+Follow the [walkthrough](demo.md). Stop the server with Ctrl+C. Keep the service on loopback. The demo does not provide network authentication.
 
-Use `uv sync --locked --extra dense` for native research reproduction. Use `docker build --build-arg CATALOGLINK_DENSE=1 -t cataloglink:research-cpu .` to include the optional CPU encoder runtime in an image. The weights and archives are supplied separately from authorized local copies.
+## Research boundary
 
-Obtain the pinned checkpoint files from the publisher if the local model directory is empty. The validation manifest records the hashes checked at load time. [Pinned checkpoint files](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41)
-
-```powershell
-uv run --no-sync hf download sentence-transformers/all-MiniLM-L6-v2 config.json config_sentence_transformers.json modules.json sentence_bert_config.json special_tokens_map.json tokenizer.json tokenizer_config.json vocab.txt 1_Pooling/config.json model.safetensors --revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 --local-dir var/models/all-MiniLM-L6-v2
-python -c "from pathlib import Path; import subprocess; Path('var/manifests/p3-uv.lock').write_bytes(subprocess.check_output(['git','show','ba447ca:uv.lock']))"
-```
+E03 is the frozen reference for the [completed study](wdc80-small-unseen-v1/release.md). Its weights and private artifacts are outside this checkout. The public demo uses a separate [fictional sparse bundle](../src/cataloglink/demo.py). Historical audit and evaluation commands in the research reports are provenance only. Leave the original test closed.
 
 ## Operate and recover
 

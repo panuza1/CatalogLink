@@ -73,6 +73,6 @@ The [qualification report](reports/wdc80-small-unseen-v1/release.md) records the
 
 Keep v1 closed. Use only the two pinned development members. Preserve human confirmation and disabled strong suggestions.
 
-Five folds, 422 linked components. Each fit/held has 400/100 positives. Fit hard/easy, held hard/easy, excluded crossing negatives in fold order: 659/645 47/53 596, 654/637 61/34 614, 650/659 67/40 584, 655/629 62/40 614, 679/646 60/49 566. Zero entity or defined duplicate overlap. Six P7 tests pass. Run python -m cataloglink.evaluation.p7.folds. Manifest f38278a60874f1c13c2396a9e4b8ea77045a7841d5c18d0630c12759927192c6.
+Ruff and 52 tests passed. Two complete runs of python -m cataloglink.evaluation.p7.sweep produced identical scores. The initial partial run stopped at 1.19e-6 sparse drift on fold 3. Matching the index accumulation order restored parity at 1e-6. First full run used 4.64 CPU seconds, 4.93 elapsed, peak tree 187437056 bytes. See [tables](reports/p7-metrics.md). MQ selected by train mean best F1 (0.82263 vs Q 0.82249). MQ gained 0.03214 validation F1 but CI crossed zero and matched hard FPR fell only 4.2 points. Its top-1 gain CI touched zero and 20 hard false positives combined code disagreement with matching quantity evidence. Q alone cleared exploratory pair and first-rank screens and quantity discrimination, but model recall fell too far. Q remains a secondary comparison on reused validation.
 
-Next P7.3, freeze feature selection on train folds.
+Next P7.4, test interactions and remaining ranking errors on the preselected MQ inputs against E03, MQ and simpler Q.

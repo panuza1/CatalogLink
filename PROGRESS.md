@@ -2,7 +2,7 @@
 
 [PLAN.md](PLAN.md) · [PROGRESS.md](PROGRESS.md) · [HANDOFF.md](HANDOFF.md)
 
-Updated 2026-12-27 · Plan revision 1 · Stage — P6 research demo complete
+Updated 2026-12-27 · Plan revision 2 · Stage — P7 development
 
 ## Current state
 
@@ -23,6 +23,7 @@ The repository copies of the three planning files are canonical. P0 through P6 a
 | P7.0 reproduce E03 and seal candidates | Recorded | See checkpoint entry below | Next run P7.1 blinded review. |
 | P7.1 blind review and lock development slices | Recorded | See checkpoint entry below | Next establish five train-only folds. |
 | P7.2 isolate training families | Recorded | See checkpoint entry below | Next P7.3, freeze feature selection on train folds. |
+| P7.3 compare logistic control and title evidence | Recorded | See checkpoint entry below | Next P7.4, test interactions and remaining ranking errors on the preselected MQ inputs against E03, MQ and simpler Q. |
 | Supplier pilot | Outside v1 | Permission, sampling plan and adjudicated results | Keep export human-confirmed |
 
 ## Evidence register
@@ -88,20 +89,26 @@ Ran the `benchmark` stage against that hash using 10,000 fictional SKUs and 1,00
 
 Shipped the application and research disposition in `b3ee7f3`. Hosted CI passed. Verified the fictional workflow in a new locked native environment and a network-disabled CPU container. Verified backup, restore and rollback for the fictional workflow and verified a separate restore using the frozen E03 model. The first offline image run completed, but the installed CLI differed from the committed source. Rebuilt and checked installed hashes against the checkout before exporting the final local image archive. Exact commands, image digest, archive checksum and row counts are in the [reproduction report](reports/p6-reproduction.md). The [demo](reports/demo.md) and [runbook](reports/runbook.md) use fictional fixtures. The locked study is closed.
 
-### 2026-12-27 ? Codex ? P7.0 reproduce E03 and seal candidates
+### 2026-12-27 · Codex · P7.0 reproduce E03 and seal candidates
 
 Baseline 82dd3d5, Python 3.11 CPU with the existing dense environment. Ran `python -m cataloglink.evaluation.p7.seal` offline with one thread. Verified audited member hashes before decoding. E03 matched all P1 assignments, 399/231/336 retrieved/first/top-three and TP/FP/FN/TN 436/537/64/1463. Private `var/p7/seal.json` records lock, encoder, bundle and cache hashes. Candidate SHA-256 `634065d1adebfa09cd0d299590a02e0fd1c5f9c3c140bf3eec5588ab7b503dde` covers 0/20/40% absence, ordered by maximum channel similarity then SKU. Five synthetic checks passed.
 
 Next run P7.1 blinded review.
 
-### 2026-12-27 ? Codex ? P7.1 blind review and lock development slices
+### 2026-12-27 · Codex · P7.1 blind review and lock development slices
 
-From b5b9fe0 ran `python -m cataloglink.evaluation.p7.review`, tagged shuffled title panels privately before revealing scores and targets, then ran `review.reveal()` and `python -m cataloglink.evaluation.p7.slices`. Seed 42 drew 40/531 hard FP, 20/64 FN, 20/105 ranks 2?3, 20/63 deeper, 1/1 missing and 20/231 controls matched by brand availability and title length. 121 panels shared 256 offers and 116 unique anchor?reference pairs. Model/suffix tags appeared in 22/9/9/7/0/13 respectively (45 distinct errors), size/spec in 10/1/4/4/0/5 (19). Select model and quantity families. Among 40 ranking misses the code flag fired on 13 targets vs 5 winners, capacity on 4 vs 0. Same reviewer revisited eight dispute flags with brand and description evidence, four suspect positives including one repeated pair, two unresolved and two plausible negatives. All labels retained. Private var/p7 contains annotations, second pass, terms and gaps. Slices SHA-256 d5d2b466c1d77d41f4bcb194b709b377e0be0b0d1b47708ac4cc9d729a2d705d. Shared title terms plus explicit attributes approximate families, with 315/560 model and 152/285 quantity positive/negative pairs and 306/164 retrieval-nearest rivals. These overlapping slices are exploratory proxies.
+From b5b9fe0 ran `python -m cataloglink.evaluation.p7.review`, tagged shuffled title panels privately before revealing scores and targets, then ran `review.reveal()` and `python -m cataloglink.evaluation.p7.slices`. Seed 42 drew 40/531 hard FP, 20/64 FN, 20/105 ranks 2-3, 20/63 deeper, 1/1 missing and 20/231 controls matched by brand availability and title length. 121 panels shared 256 offers and 116 unique anchor/reference pairs. Model/suffix tags appeared in 22/9/9/7/0/13 respectively (45 distinct errors), size/spec in 10/1/4/4/0/5 (19). Select model and quantity families. Among 40 ranking misses the code flag fired on 13 targets vs 5 winners, capacity on 4 vs 0. Same reviewer revisited eight dispute flags with brand and description evidence, four suspect positives including one repeated pair, two unresolved and two plausible negatives. All labels retained. Private var/p7 contains annotations, second pass, terms and gaps. Slices SHA-256 d5d2b466c1d77d41f4bcb194b709b377e0be0b0d1b47708ac4cc9d729a2d705d. Shared title terms plus explicit attributes approximate families, with 315/560 model and 152/285 quantity positive/negative pairs and 306/164 retrieval-nearest rivals. These overlapping slices are exploratory proxies.
 
 Next establish five train-only folds.
 
-### 2026-12-27 ? Codex ? P7.2 isolate training families
+### 2026-12-27 · Codex · P7.2 isolate training families
 
 Five folds, 422 linked components. Each fit/held has 400/100 positives. Fit hard/easy, held hard/easy, excluded crossing negatives in fold order: 659/645 47/53 596, 654/637 61/34 614, 650/659 67/40 584, 655/629 62/40 614, 679/646 60/49 566. Zero entity or defined duplicate overlap. Six P7 tests pass. Run python -m cataloglink.evaluation.p7.folds. Manifest f38278a60874f1c13c2396a9e4b8ea77045a7841d5c18d0630c12759927192c6.
 
 Next P7.3, freeze feature selection on train folds.
+
+### 2026-12-27 - Codex - P7.3 compare logistic control and title evidence
+
+Ruff and 52 tests passed. Two complete runs of python -m cataloglink.evaluation.p7.sweep produced identical scores. The initial partial run stopped at 1.19e-6 sparse drift on fold 3. Matching the index accumulation order restored parity at 1e-6. First full run used 4.64 CPU seconds, 4.93 elapsed, peak tree 187437056 bytes. See [tables](reports/p7-metrics.md). MQ selected by train mean best F1 (0.82263 vs Q 0.82249). MQ gained 0.03214 validation F1 but CI crossed zero and matched hard FPR fell only 4.2 points. Its top-1 gain CI touched zero and 20 hard false positives combined code disagreement with matching quantity evidence. Q alone cleared exploratory pair and first-rank screens and quantity discrimination, but model recall fell too far. Q remains a secondary comparison on reused validation.
+
+Next P7.4, test interactions and remaining ranking errors on the preselected MQ inputs against E03, MQ and simpler Q.
